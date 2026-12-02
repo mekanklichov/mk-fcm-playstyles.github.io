@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="src/style.css">
+    <link rel="stylesheet" href="src/style.css?v=matchup-2">
     <script src="src/theme.js"></script>
 </head>
 <body>
@@ -163,9 +163,10 @@
                 </div>
             </div>
             
-            <label class="browse-field">Position or role
-                <select id="positionFilter"><option value="ALL">All positions</option></select>
-            </label>
+            <div class="filter-group">
+                <div class="filter-label" id="positionLabel">Position or role</div>
+                <div id="positionFilter" class="filter-buttons role-choices" role="group" aria-labelledby="positionLabel"></div>
+            </div>
             <div class="filter-group">
                 <div class="filter-label">Filter Category:</div>
                 <div class="filter-buttons" id="categoryFilters" role="group" aria-label="Category filters">
@@ -335,6 +336,6 @@
         </svg>
     </button>
 
-    <script src="src/script.js"></script>
+    <script src="src/script.js?v=matchup-2"></script>
 </body>
 </html>

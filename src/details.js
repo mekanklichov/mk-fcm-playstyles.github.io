@@ -294,6 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Keyboard shortcut: '/' to focus search, 'Escape' to clear
     document.addEventListener('keydown', (e) => {
+        if (document.getElementById('stylePicker').open) return;
         if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
             e.preventDefault();
             if (searchInput) {
@@ -382,37 +383,91 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function initializeComparison() {
-    const first = document.getElementById('compareFirst');
-    const second = document.getElementById('compareSecond');
-    const level = document.getElementById('compareLevel');
-    const table = document.querySelector('.compare-table');
+    const cards = document.getElementById('matchupCards');
+    const picker = document.getElementById('stylePicker');
+    const options = document.getElementById('pickerOptions');
+    const search = document.getElementById('styleSearch');
+    const levels = ['Silver', 'Gold', 'Violet'];
     const styles = [...playstylesData].sort((a, b) => a.name.localeCompare(b.name));
+    const params = new URLSearchParams(location.search);
+    const findStyle = slug => styles.find(style => getPlaystyleSlug(style.name) === slug);
+    const left = findStyle(params.get('left')) || findStyle('finesse-expert');
+    const right = findStyle(params.get('right')) || findStyle('power-shot');
+    const pair = [left, left === right ? styles.find(style => style !== left) : right];
+    let level = ['1', '2', '3'].includes(params.get('level')) ? Number(params.get('level')) : 1;
+    let editing = 0;
+    document.querySelector(`[name="compare-level"][value="${level}"]`).checked = true;
 
-    for (const style of styles) {
-        first.add(new Option(style.name, style.name));
-        second.add(new Option(style.name, style.name));
+    function renderCards() {
+        cards.innerHTML = pair.map((ps, slot) => {
+            const name = escapeHTML(ps.name);
+            return `<article class="match-card" aria-label="${name}">
+                <div class="match-hero">
+                    ${ps.preview ? `<img class="match-scene" src="../assets/${ps.preview}" alt="">` : ''}
+                    <div class="match-top"><span>${escapeHTML(ps.category)}</span><span class="match-tier">${ps.tier}-Tier</span></div>
+                    <div class="match-title">
+                        <img src="../assets/${ps.imgBase}_${level}.png" alt="">
+                        <h3>${name}</h3>
+                    </div>
+                    <button type="button" class="change-style" data-slot="${slot}" aria-haspopup="dialog" aria-label="Change ${name}">Change <span aria-hidden="true">⇄</span></button>
+                </div>
+                <div class="match-field match-perk"><h4>${levels[level - 1]} perk</h4><p>${escapeHTML(ps['lvl' + level] || 'Unavailable at this level.')}</p></div>
+                <div class="match-field"><h4>Activation</h4><p>${escapeHTML(ps.activation)}</p></div>
+                <div class="match-field"><h4>Best positions</h4><div class="match-positions">${ps.positions.map(pos => `<span>${escapeHTML(pos)}</span>`).join('')}</div></div>
+                <a class="match-guide" href="playstyles/${getPlaystyleSlug(ps.name)}.html" aria-label="Open ${name} guide">View guide <span aria-hidden="true"></span></a>
+            </article>`;
+        }).join('');
     }
-    first.value = 'Finesse Expert';
-    second.value = 'Power Shot';
 
-    function renderComparison() {
-        const pair = [first, second].map(select => styles[select.selectedIndex]);
-        for (const [select, other] of [[first, second], [second, first]]) {
-            for (const option of select.options) option.disabled = option.value === other.value;
-        }
-        table.tHead.innerHTML = `<tr><td></td>${pair.map(ps =>
-            `<th scope="col"><a href="playstyles/${getPlaystyleSlug(ps.name)}.html">${escapeHTML(ps.name)}</a></th>`
-        ).join('')}</tr>`;
-        const fields = [
-            [level.selectedOptions[0].text + ' perk', ps => ps[level.value] || 'Unavailable'],
-            ['Activation', ps => ps.activation],
-            ['Positions', ps => ps.positions.join(', ')]
-        ];
-        table.tBodies[0].innerHTML = fields.map(([label, value]) =>
-            `<tr><th scope="row">${label}</th>${pair.map(ps => `<td>${escapeHTML(value(ps))}</td>`).join('')}</tr>`
-        ).join('');
+    function updateComparison() {
+        renderCards();
+        if (location.protocol === 'file:') return;
+        const url = new URL(location.href);
+        url.searchParams.set('left', getPlaystyleSlug(pair[0].name));
+        url.searchParams.set('right', getPlaystyleSlug(pair[1].name));
+        url.searchParams.set('level', level);
+        history.replaceState(history.state, '', url);
     }
 
-    for (const select of [first, second, level]) select.addEventListener('change', renderComparison);
-    renderComparison();
+    function renderOptions() {
+        const query = normalizeText(search.value);
+        const matches = styles.filter(ps => normalizeText(ps.name + ' ' + ps.category).includes(query));
+        options.innerHTML = matches.map(ps => {
+            const selected = ps === pair[editing];
+            const taken = ps === pair[1 - editing];
+            const note = selected ? 'Selected' : taken ? 'Other selection' : ps.tier + '-Tier';
+            return `<button type="button" data-style="${getPlaystyleSlug(ps.name)}" ${taken ? 'disabled' : ''}>
+                <img src="../assets/${ps.imgBase}_${level}.png" alt="">
+                <span><strong>${escapeHTML(ps.name)}</strong><small>${escapeHTML(ps.category)}</small></span>
+                <span class="choice-note">${note}</span>
+            </button>`;
+        }).join('') || '<p role="status">No matching PlayStyles. Try another name or category.</p>';
+        options.scrollTop = 0;
+    }
+
+    cards.addEventListener('click', event => {
+        const trigger = event.target.closest('[data-slot]');
+        if (!trigger) return;
+        editing = Number(trigger.dataset.slot);
+        document.getElementById('pickerTitle').textContent = 'Replace ' + pair[editing].name;
+        search.value = '';
+        renderOptions();
+        picker.showModal();
+        search.focus();
+    });
+    document.getElementById('closePicker').addEventListener('click', () => picker.close());
+    picker.addEventListener('close', () => cards.querySelector(`[data-slot="${editing}"]`).focus());
+    search.addEventListener('input', renderOptions);
+    options.addEventListener('click', event => {
+        const choice = event.target.closest('button[data-style]');
+        if (!choice || choice.disabled) return;
+        pair[editing] = findStyle(choice.dataset.style);
+        updateComparison();
+        picker.close();
+    });
+    document.querySelector('.level-switch').addEventListener('change', event => {
+        level = Number(event.target.value);
+        updateComparison();
+    });
+    renderCards();
 }

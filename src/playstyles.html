@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=matchup-2">
     <script src="theme.js"></script>
 </head>
 <body>
@@ -97,20 +97,25 @@
             </div>
         </div>
 
-        <section aria-labelledby="compare">
-            <h2 class="section-title" id="compare">Compare PlayStyles</h2>
-            <div class="compare-panel">
-                <div class="compare-controls">
-                    <label class="browse-field">First PlayStyle<select id="compareFirst"></select></label>
-                    <label class="browse-field">Second PlayStyle<select id="compareSecond"></select></label>
-                    <label class="browse-field">Perk level<select id="compareLevel">
-                        <option value="lvl1">Silver</option><option value="lvl2">Gold</option><option value="lvl3">Violet</option>
-                    </select></label>
-                </div>
-                <table class="compare-table" aria-label="Selected PlayStyles at the selected level">
-                    <thead></thead><tbody></tbody>
-                </table>
+        <section class="matchup" id="compare" aria-labelledby="compare-title">
+            <div class="matchup-toolbar">
+                <h2 id="compare-title">Compare PlayStyles</h2>
+                <fieldset class="level-switch">
+                    <legend>Perk level</legend>
+                    <label><input type="radio" name="compare-level" value="1" checked><span>Silver</span></label>
+                    <label><input type="radio" name="compare-level" value="2"><span>Gold</span></label>
+                    <label><input type="radio" name="compare-level" value="3"><span>Violet</span></label>
+                </fieldset>
             </div>
+            <div class="matchup-cards" id="matchupCards"></div>
+            <dialog class="style-picker" id="stylePicker" aria-labelledby="pickerTitle">
+                <div class="picker-head">
+                    <h3 id="pickerTitle">Choose a PlayStyle</h3>
+                    <button type="button" id="closePicker" aria-label="Close picker">×</button>
+                </div>
+                <input id="styleSearch" type="search" placeholder="Search by name or category" aria-label="Search PlayStyles to compare" autofocus>
+                <div class="picker-options" id="pickerOptions"></div>
+            </dialog>
         </section>
 
         <!-- Interactive Filter & Search Controls -->
@@ -123,9 +128,10 @@
                 </div>
             </div>
             
-            <label class="browse-field">Position or role
-                <select id="positionFilter"><option value="ALL">All positions</option></select>
-            </label>
+            <div class="filter-group">
+                <div class="filter-label" id="positionLabel">Position or role</div>
+                <div id="positionFilter" class="filter-buttons role-choices" role="group" aria-labelledby="positionLabel"></div>
+            </div>
             <div class="filter-group">
                 <div class="filter-label">Filter Category:</div>
                 <div class="filter-buttons" id="categoryFilters" role="group" aria-label="Category filters">
@@ -185,7 +191,7 @@
         </svg>
     </button>
 
-    <script src="script.js"></script>
-    <script src="details.js"></script>
+    <script src="script.js?v=matchup-2"></script>
+    <script src="details.js?v=matchup-2"></script>
 </body>
 </html>

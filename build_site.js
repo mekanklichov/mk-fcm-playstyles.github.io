@@ -282,6 +282,8 @@ playstyles.forEach((ps, idx) => {
 
     const previewImg = previewMap[ps.name.toLowerCase()] || previewMap[ps.rawName.toLowerCase()] || '';
 
+    ps.preview = previewImg;
+
     const combosFeaturing = squadCombos.filter(c => 
         c.traits.some(t => t.toLowerCase() === ps.name.toLowerCase() || t.toLowerCase() === ps.rawName.toLowerCase())
     );
@@ -640,7 +642,8 @@ const jsArrayString = JSON.stringify(playstyles.map(p => ({
     lvl2: p.lvl2,
     lvl3: p.lvl3,
     positions: p.positions,
-    activation: p.activation
+    activation: p.activation,
+    preview: p.preview
 })), null, 4);
 
 scriptCode = scriptCode.replace(

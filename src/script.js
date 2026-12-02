@@ -14,7 +14,8 @@ const playstylesData = [
             "RW",
             "CAM"
         ],
-        "activation": "Performs a curved shot aiming for the far corner."
+        "activation": "Performs a curved shot aiming for the far corner.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_FINESSE_SHOT.png"
     },
     {
         "name": "Clinical Finisher",
@@ -28,7 +29,8 @@ const playstylesData = [
         "positions": [
             "ST"
         ],
-        "activation": "Fires a quick, accurate ground shot inside the box."
+        "activation": "Fires a quick, accurate ground shot inside the box.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_CLINICAL_FINISHER.png"
     },
     {
         "name": "Power Shot",
@@ -43,7 +45,8 @@ const playstylesData = [
             "ST",
             "CAM"
         ],
-        "activation": "Performing a heavy-velocity power shot on target."
+        "activation": "Performing a heavy-velocity power shot on target.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_POWER_SHOT.png"
     },
     {
         "name": "Penalty Expert",
@@ -57,7 +60,8 @@ const playstylesData = [
         "positions": [
             "Penalty Taker"
         ],
-        "activation": "Performing a penalty kick."
+        "activation": "Performing a penalty kick.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_PENALTY_EXPERT.png"
     },
     {
         "name": "Chip Shot",
@@ -73,7 +77,8 @@ const playstylesData = [
             "LW",
             "RW"
         ],
-        "activation": "Lobs the ball high over the goalkeeper."
+        "activation": "Lobs the ball high over the goalkeeper.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_CHIP_MASTER.png"
     },
     {
         "name": "Dead Ball",
@@ -87,7 +92,8 @@ const playstylesData = [
         "positions": [
             "Free Kick Taker"
         ],
-        "activation": "Performing a free kick."
+        "activation": "Performing a free kick.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_DEAD_BALL.png"
     },
     {
         "name": "Trickster",
@@ -103,7 +109,8 @@ const playstylesData = [
             "LW",
             "RW"
         ],
-        "activation": "Performing skill moves to beat defenders."
+        "activation": "Performing skill moves to beat defenders.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_TRICKSTER.png"
     },
     {
         "name": "Rapid",
@@ -121,7 +128,8 @@ const playstylesData = [
             "LM",
             "RM"
         ],
-        "activation": "Performing a rapid burst of speed while pushing the ball ahead."
+        "activation": "Performing a rapid burst of speed while pushing the ball ahead.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_SPEED_DRIBBLER.png"
     },
     {
         "name": "Tiki Taka",
@@ -136,7 +144,8 @@ const playstylesData = [
             "CM",
             "CAM"
         ],
-        "activation": "Performing ground passes between teammates."
+        "activation": "Performing ground passes between teammates.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_TIKI_TAKA.png"
     },
     {
         "name": "Bullet Pass",
@@ -151,7 +160,8 @@ const playstylesData = [
             "CM",
             "CDM"
         ],
-        "activation": "Perform driven ground passes."
+        "activation": "Perform driven ground passes.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_BULLET_PASS.png"
     },
     {
         "name": "Whipped Cross",
@@ -169,7 +179,8 @@ const playstylesData = [
             "RB",
             "Corner Taker"
         ],
-        "activation": "Delivers a curving, whipped cross into the penalty box."
+        "activation": "Delivers a curving, whipped cross into the penalty box.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_WHIPPED_CROSSER.png"
     },
     {
         "name": "Incisive Through Pass",
@@ -183,7 +194,8 @@ const playstylesData = [
         "positions": [
             "CAM"
         ],
-        "activation": "Performing through ball into defensive gaps."
+        "activation": "Performing through ball into defensive gaps.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_INCISIVE_THROUGH.png"
     },
     {
         "name": "Driven Lob Through",
@@ -198,7 +210,8 @@ const playstylesData = [
             "CAM",
             "CM"
         ],
-        "activation": "Lofts a ball over defensive lines into space."
+        "activation": "Lofts a ball over defensive lines into space.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_DRIVEN_LOB_THROUGH.png"
     },
     {
         "name": "Anticipate",
@@ -215,7 +228,8 @@ const playstylesData = [
             "LB",
             "RB"
         ],
-        "activation": "Performing a standing tackle against opponent."
+        "activation": "Performing a standing tackle against opponent.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_STAND_TACKLE_MASTER.png"
     },
     {
         "name": "Guardian",
@@ -230,7 +244,8 @@ const playstylesData = [
             "CB",
             "CDM"
         ],
-        "activation": "Performing a hard tackle against opponent."
+        "activation": "Performing a hard tackle against opponent.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_HARD_TACKLE_MASTER.png"
     },
     {
         "name": "Slide Tackle",
@@ -246,7 +261,8 @@ const playstylesData = [
             "LB",
             "RB"
         ],
-        "activation": "Performing a sliding tackle to intercept passes or tackle opponents."
+        "activation": "Performing a sliding tackle to intercept passes or tackle opponents.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_SLIDE_TACKLE.png"
     },
     {
         "name": "Accelerator",
@@ -263,7 +279,8 @@ const playstylesData = [
             "LB",
             "RB"
         ],
-        "activation": "Performing a sprint during off-ball runs."
+        "activation": "Performing a sprint during off-ball runs.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_ACCELERATOR.png"
     },
     {
         "name": "Relentless",
@@ -280,7 +297,8 @@ const playstylesData = [
             "LB",
             "RB"
         ],
-        "activation": "Before kick off of 2nd half / extra times."
+        "activation": "Before kick off of 2nd half / extra times.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_RELENTLESS_STAMINA.png"
     },
     {
         "name": "Bruiser",
@@ -296,7 +314,8 @@ const playstylesData = [
             "CDM",
             "ST"
         ],
-        "activation": "During side-by-side physical battles."
+        "activation": "During side-by-side physical battles.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_INTIMIDATOR.png"
     },
     {
         "name": "Precision Header",
@@ -311,7 +330,8 @@ const playstylesData = [
             "CB",
             "ST"
         ],
-        "activation": "Performing a header toward goal or during clearance."
+        "activation": "Performing a header toward goal or during clearance.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_AERIAL_DEFENSE.png"
     },
     {
         "name": "Deflector",
@@ -325,7 +345,8 @@ const playstylesData = [
         "positions": [
             "GK"
         ],
-        "activation": "During GK saves."
+        "activation": "During GK saves.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_DEFLECTOR.png"
     },
     {
         "name": "Rush Out",
@@ -339,7 +360,8 @@ const playstylesData = [
         "positions": [
             "GK"
         ],
-        "activation": "Charge GK out aggressively toward the ball."
+        "activation": "Charge GK out aggressively toward the ball.",
+        "preview": "playstyle_video_preiview_PREVIEW_PLAYSTYLE_SUPER_RUSH.png"
     }
 ];
 
@@ -349,9 +371,16 @@ const playstylesData = [
         let activePosition = 'ALL';
 
         function initializeBrowse(render) {
-            const select = document.getElementById('positionFilter');
+            const group = document.getElementById('positionFilter');
             const positions = [...new Set(playstylesData.flatMap(ps => ps.positions))].sort();
-            positions.forEach(position => select.add(new Option(position, position)));
+            for (const position of ['ALL', ...positions]) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'btn-filter';
+                button.dataset.position = position;
+                button.textContent = position === 'ALL' ? 'All positions' : position;
+                group.append(button);
+            }
 
             function restore() {
                 const params = location.hash.startsWith('#filters?')
@@ -372,14 +401,16 @@ const playstylesData = [
                 restore();
                 render();
             });
-            select.addEventListener('change', () => {
-                activePosition = select.value;
+            group.addEventListener('click', event => {
+                const button = event.target.closest('[data-position]');
+                if (!button) return;
+                activePosition = button.dataset.position;
                 render();
             });
         }
 
         function syncBrowseUrl() {
-            document.getElementById('positionFilter').value = activePosition;
+            syncMainFilterButtons('#positionFilter button', button => button.dataset.position === activePosition);
             const url = new URL(location.href);
             const fields = { category: activeCategory, tier: activeTier, position: activePosition };
             for (const [key, value] of Object.entries(fields)) {
