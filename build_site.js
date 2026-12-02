@@ -272,7 +272,13 @@ playstyles.forEach((ps, idx) => {
     const tip = tipObj.tip || 'Utilize this trait to enhance your squad balance in Head-to-Head touch controls.';
     const whenActivated = tipObj.whenActivated || '';
     const howToPerform = tipObj.howToPerform || '';
-    const positions = tipObj.positions && tipObj.positions.length ? tipObj.positions : ['Flexible'];
+    const positions = (tipObj.positions?.length ? tipObj.positions : ['Flexible'])
+        .flatMap(group => group.split('/').map(position => position.trim()));
+    ps.positions = positions;
+    ps.activation = whenActivated;
+    const positionLinks = positions.map(position =>
+        `<a class="ps-pos-pill" href="../playstyles.html?position=${encodeURIComponent(position)}#explore">${position}</a>`
+    ).join(' ');
 
     const previewImg = previewMap[ps.name.toLowerCase()] || previewMap[ps.rawName.toLowerCase()] || '';
 
@@ -433,8 +439,9 @@ playstyles.forEach((ps, idx) => {
             </div>
             <div class="ps-hero-desc">"${ps.desc}"</div>
             <div class="ps-quick-summary" aria-label="PlayStyle quick summary">
-                <span>${ps.tier}-Tier PlayStyle</span>
-                <span>Best positions: ${positions.join(', ')}</span>
+                <div><strong>Best positions</strong> ${positionLinks}</div>
+                ${howToPerform ? `<div><strong>How to perform</strong> ${howToPerform}</div>` : ''}
+                ${whenActivated ? `<div><strong>When it activates</strong> ${whenActivated}</div>` : ''}
             </div>
         </div>
 
@@ -495,7 +502,7 @@ playstyles.forEach((ps, idx) => {
                     <div class="ps-tactic-content">
                         <div class="ps-tactic-text">Optimal squad positions for maximum competitive impact on pitch:</div>
                         <div class="ps-position-pills">
-                            ${positions.map(p => `<span class="ps-pos-pill">${p}</span>`).join('')}
+                            ${positionLinks}
                         </div>
                     </div>
                 </div>
@@ -558,11 +565,12 @@ playstyles.forEach((ps, idx) => {
                             <span class="ps-perform-action">${howToPerform}</span>
                         </div>
                         ${previewImg ? `
-                        <div class="ps-preview-showcase">
+                        <figure class="ps-preview-showcase">
                             <div class="ps-preview-frame">
-                                <img class="ps-preview-img" src="../../assets/${previewImg}" alt="${ps.name} How to Perform In-Game Gesture" loading="lazy">
+                                <img class="ps-preview-img" src="../../assets/${previewImg}" alt="${ps.name} in-game gesture" loading="lazy">
                             </div>
-                        </div>
+                            <figcaption>Gesture illustration</figcaption>
+                        </figure>
                         ` : ''}
                     </div>
                 </div>
@@ -630,7 +638,9 @@ const jsArrayString = JSON.stringify(playstyles.map(p => ({
     desc: p.desc,
     lvl1: p.lvl1,
     lvl2: p.lvl2,
-    lvl3: p.lvl3
+    lvl3: p.lvl3,
+    positions: p.positions,
+    activation: p.activation
 })), null, 4);
 
 scriptCode = scriptCode.replace(

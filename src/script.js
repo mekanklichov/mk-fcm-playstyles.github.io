@@ -7,7 +7,14 @@ const playstylesData = [
         "desc": "Player can curl finesse shots past the keeper with great accuracy.",
         "lvl1": "Performs finesse shots with slight faster ball speed, additional curve and improved accuracy.",
         "lvl2": "Performs finesse shots with greater ball speed, additional curve and improved accuracy.",
-        "lvl3": "Performs finesse shots much with even greater ball speed, additional curve and improved accuracy."
+        "lvl3": "Performs finesse shots much with even greater ball speed, additional curve and improved accuracy.",
+        "positions": [
+            "ST",
+            "LW",
+            "RW",
+            "CAM"
+        ],
+        "activation": "Performs a curved shot aiming for the far corner."
     },
     {
         "name": "Clinical Finisher",
@@ -17,7 +24,11 @@ const playstylesData = [
         "desc": "Player can accurately place the ball in the net from close to mid-range shooting distance.",
         "lvl1": "Increases accuracy and shot speed for regular shots from mid-to close range.",
         "lvl2": "Further increases accuracy and shot speed for regular shots from mid-to close range.",
-        "lvl3": "Exceptionally increases accuracy and shot speed for regular shots from mid-to close range."
+        "lvl3": "Exceptionally increases accuracy and shot speed for regular shots from mid-to close range.",
+        "positions": [
+            "ST"
+        ],
+        "activation": "Fires a quick, accurate ground shot inside the box."
     },
     {
         "name": "Power Shot",
@@ -27,7 +38,12 @@ const playstylesData = [
         "desc": "Player can take powerful shots with high precision",
         "lvl1": "Increases accuracy and shot speed for power shots.",
         "lvl2": "Further increases accuracy and shot speed for power shots, while also providing faster kick animation and lower elevation to keep shot on target.",
-        "lvl3": "Greatly increases accuracy and shot speed for power shots, while also providing even faster kick animation and lower elevation to keep shot on target."
+        "lvl3": "Greatly increases accuracy and shot speed for power shots, while also providing even faster kick animation and lower elevation to keep shot on target.",
+        "positions": [
+            "ST",
+            "CAM"
+        ],
+        "activation": "Performing a heavy-velocity power shot on target."
     },
     {
         "name": "Penalty Expert",
@@ -37,7 +53,11 @@ const playstylesData = [
         "desc": "Player has exceptional accuracy at penalty kicks.",
         "lvl1": "Increases accuracy and shot speed for penalty kicks.",
         "lvl2": "Further increases accuracy and shot speed for penalty kicks, while also showing a red dot of the kick target after your swipe.",
-        "lvl3": "Greatly increases accuracy and shot speed for penalty kicks, while also showing a red dot of the kick target after your swipe."
+        "lvl3": "Greatly increases accuracy and shot speed for penalty kicks, while also showing a red dot of the kick target after your swipe.",
+        "positions": [
+            "Penalty Taker"
+        ],
+        "activation": "Performing a penalty kick."
     },
     {
         "name": "Chip Shot",
@@ -47,7 +67,13 @@ const playstylesData = [
         "desc": "Player has exceptional skill at chipping the goalkeeper.",
         "lvl1": "Chip shots have an unique dipping trajectory with increased accuracy and shot speed.",
         "lvl2": "Chip shots have an unique dipping trajectory with further increased accuracy and shot speed.",
-        "lvl3": "Chip shots have an unique dipping trajectory with greatly increased accuracy and shot speed."
+        "lvl3": "Chip shots have an unique dipping trajectory with greatly increased accuracy and shot speed.",
+        "positions": [
+            "ST",
+            "LW",
+            "RW"
+        ],
+        "activation": "Lobs the ball high over the goalkeeper."
     },
     {
         "name": "Dead Ball",
@@ -57,7 +83,11 @@ const playstylesData = [
         "desc": "Player who is known for performing direct free kick shooting with great accuracy.",
         "lvl1": "Increases accuracy and shot speed for free kick shots.",
         "lvl2": "Further increases accuracy and shot speed, plus enhanced trajectory curvature for free kick shots at long range, while also showing a red dot of the kick target after your swipe.",
-        "lvl3": "Also applies a new shot type that allows the ball to travel at high speed with sudden dips and unpredictable movement."
+        "lvl3": "Also applies a new shot type that allows the ball to travel at high speed with sudden dips and unpredictable movement.",
+        "positions": [
+            "Free Kick Taker"
+        ],
+        "activation": "Performing a free kick."
     },
     {
         "name": "Trickster",
@@ -67,7 +97,13 @@ const playstylesData = [
         "desc": "Player can more effectively perform skill moves and beat defenders in 1v1 situations.",
         "lvl1": "Performs skill moves with increased speed while keeping the ball close.",
         "lvl2": "Performs skill moves with even more speed while keeping the ball close.",
-        "lvl3": "Performs skill moves with much more speed while staying tight on the ball."
+        "lvl3": "Performs skill moves with much more speed while staying tight on the ball.",
+        "positions": [
+            "ST",
+            "LW",
+            "RW"
+        ],
+        "activation": "Performing skill moves to beat defenders."
     },
     {
         "name": "Rapid",
@@ -77,7 +113,15 @@ const playstylesData = [
         "desc": "Player has a more explosive acceleration for sprint dribble and knock-ons.",
         "lvl1": "Faster acceleration when sprint dribbling.",
         "lvl2": "Even faster acceleration when sprint dribbling and knock-ons, with better ball control ability.",
-        "lvl3": "Super faster acceleration when sprint dribbling and knock-ons, with even better ball control ability."
+        "lvl3": "Super faster acceleration when sprint dribbling and knock-ons, with even better ball control ability.",
+        "positions": [
+            "LW",
+            "RW",
+            "ST",
+            "LM",
+            "RM"
+        ],
+        "activation": "Performing a rapid burst of speed while pushing the ball ahead."
     },
     {
         "name": "Tiki Taka",
@@ -87,7 +131,12 @@ const playstylesData = [
         "desc": "Player is able to perform more accurate and faster ground passes.",
         "lvl1": "Ground passes are faster and highly accurate.",
         "lvl2": "Ground passes & dinked passes are even faster and more accurate.",
-        "lvl3": "Ground passes & dinked passes are significantly faster and accurate, with reduced trap error of the receiver."
+        "lvl3": "Ground passes & dinked passes are significantly faster and accurate, with reduced trap error of the receiver.",
+        "positions": [
+            "CM",
+            "CAM"
+        ],
+        "activation": "Performing ground passes between teammates."
     },
     {
         "name": "Bullet Pass",
@@ -97,7 +146,12 @@ const playstylesData = [
         "desc": "Player is able to perform more accurate and faster driven ground passes.",
         "lvl1": "Increases accuracy and pass speed, without impacting the trapping difficulty of the receiver.",
         "lvl2": "Greatly increases accuracy and pass speed, without impacting the trapping difficulty of the receiver.",
-        "lvl3": "Significantly increases accuracy and pass speed, without impacting the trapping difficulty of the receiver."
+        "lvl3": "Significantly increases accuracy and pass speed, without impacting the trapping difficulty of the receiver.",
+        "positions": [
+            "CM",
+            "CDM"
+        ],
+        "activation": "Perform driven ground passes."
     },
     {
         "name": "Whipped Cross",
@@ -107,7 +161,15 @@ const playstylesData = [
         "desc": "Player can perform high-speed whipped crosses into the box.",
         "lvl1": "Lob crosses will have increased accuracy and curve. Plus reduced error when taking corner kicks.",
         "lvl2": "Lob and ground crosses are faster, with further increased accuracy and curve. Plus reduced error when taking corner kicks.",
-        "lvl3": "All crosses are significanlty faster, with greatly increased accuracy and curve. Also increases corner kick accuracy. Plus reduced error when taking corner kicks."
+        "lvl3": "All crosses are significanlty faster, with greatly increased accuracy and curve. Also increases corner kick accuracy. Plus reduced error when taking corner kicks.",
+        "positions": [
+            "LM",
+            "RM",
+            "LB",
+            "RB",
+            "Corner Taker"
+        ],
+        "activation": "Delivers a curving, whipped cross into the penalty box."
     },
     {
         "name": "Incisive Through Pass",
@@ -117,7 +179,11 @@ const playstylesData = [
         "desc": "Player who is known for making defense-splitting through passes for a teammate to run onto.",
         "lvl1": "Ground Through Passes are more accurate, and travel at a higher speed.",
         "lvl2": "Ground Through Passes and Dinked Ground Through Passes are even more accurate, and travel at a higher speed. Plus reduced trap error of the receiver.",
-        "lvl3": "Ground Through Passes and Dinked Ground Through Passes are significantly more accurate, with more impact on user control, and travel at a higher speed. Plus reduced trap error of the receiver."
+        "lvl3": "Ground Through Passes and Dinked Ground Through Passes are significantly more accurate, with more impact on user control, and travel at a higher speed. Plus reduced trap error of the receiver.",
+        "positions": [
+            "CAM"
+        ],
+        "activation": "Performing through ball into defensive gaps."
     },
     {
         "name": "Driven Lob Through",
@@ -127,7 +193,12 @@ const playstylesData = [
         "desc": "Player who is known for performing accurate lobbed through passes to teammates.",
         "lvl1": "Lob through passes are more accurate, also travel at a slightly higher speed.",
         "lvl2": "Lob through passes are even more accurate, also travel at a higher speed. Plus reduced trap error of the receiver.",
-        "lvl3": "Lob through passes are much more accurate, also travel at an even higher speed. Plus reduced trap error of the receiver."
+        "lvl3": "Lob through passes are much more accurate, also travel at an even higher speed. Plus reduced trap error of the receiver.",
+        "positions": [
+            "CAM",
+            "CM"
+        ],
+        "activation": "Lofts a ball over defensive lines into space."
     },
     {
         "name": "Anticipate",
@@ -137,7 +208,14 @@ const playstylesData = [
         "desc": "Player has a higher stand tackle proficiency and success rate.",
         "lvl1": "Improved standing tackle range, speed and the ability to stop the ball directly at their feet.",
         "lvl2": "Much improved standing tackle range, speed and the ability to stop the ball directly at their feet.",
-        "lvl3": "Also increases chance of triggering opponent stumble or fall."
+        "lvl3": "Also increases chance of triggering opponent stumble or fall.",
+        "positions": [
+            "CB",
+            "CDM",
+            "LB",
+            "RB"
+        ],
+        "activation": "Performing a standing tackle against opponent."
     },
     {
         "name": "Guardian",
@@ -147,7 +225,12 @@ const playstylesData = [
         "desc": "Player has a higher hard tackle proficiency and success rate.",
         "lvl1": "Improved hard tackle range, speed and the ability to stop the ball directly at their feet.",
         "lvl2": "Much improved hard tackle range, speed and the ability to stop the ball directly at their feet.",
-        "lvl3": "Also increases the chance of triggering opponent stumble or fall."
+        "lvl3": "Also increases the chance of triggering opponent stumble or fall.",
+        "positions": [
+            "CB",
+            "CDM"
+        ],
+        "activation": "Performing a hard tackle against opponent."
     },
     {
         "name": "Slide Tackle",
@@ -157,7 +240,13 @@ const playstylesData = [
         "desc": "Player who is known for often performing slide tackles.",
         "lvl1": "Improved slide tackle coverage, plus quicker execution and faster recovery.",
         "lvl2": "Greatly improved slide tackle coverage, plus even quicker execution and faster recovery. Also grants better ball control when performing a slide tackle.",
-        "lvl3": "Significantly improved slide tackle coverage, plus much quicker execution and faster recovery. Also grants better ball control when performing a slide tackle."
+        "lvl3": "Significantly improved slide tackle coverage, plus much quicker execution and faster recovery. Also grants better ball control when performing a slide tackle.",
+        "positions": [
+            "CB",
+            "LB",
+            "RB"
+        ],
+        "activation": "Performing a sliding tackle to intercept passes or tackle opponents."
     },
     {
         "name": "Accelerator",
@@ -167,7 +256,14 @@ const playstylesData = [
         "desc": "Player is able to have a quick burst of speed when accelerating without the ball .",
         "lvl1": "Accelerates faster without the ball.",
         "lvl2": "Accelerates even faster without the ball.",
-        "lvl3": "Accelerates exceptionally fast without the ball."
+        "lvl3": "Accelerates exceptionally fast without the ball.",
+        "positions": [
+            "LM",
+            "RM",
+            "LB",
+            "RB"
+        ],
+        "activation": "Performing a sprint during off-ball runs."
     },
     {
         "name": "Relentless",
@@ -177,7 +273,14 @@ const playstylesData = [
         "desc": "Player has great stamina and is able to make many runs without getting tired easily.",
         "lvl1": "Reduces fatigue loss during play.",
         "lvl2": "Reduces fatigue loss during play and increases stamina recovery during halftime.",
-        "lvl3": "Greatly reduces fatigue loss during play and greatly increases stamina recovery during halftime."
+        "lvl3": "Greatly reduces fatigue loss during play and greatly increases stamina recovery during halftime.",
+        "positions": [
+            "CM",
+            "CDM",
+            "LB",
+            "RB"
+        ],
+        "activation": "Before kick off of 2nd half / extra times."
     },
     {
         "name": "Bruiser",
@@ -187,7 +290,13 @@ const playstylesData = [
         "desc": "Player has greater strength during physical battles, both at protecting the ball while dribbling or contesting the opponent during a jostle.",
         "lvl1": "Increases strength during physical battles.",
         "lvl2": "Greatly increases strength during physical battles.",
-        "lvl3": "Significantly increases strength during physical battles."
+        "lvl3": "Significantly increases strength during physical battles.",
+        "positions": [
+            "CB",
+            "CDM",
+            "ST"
+        ],
+        "activation": "During side-by-side physical battles."
     },
     {
         "name": "Precision Header",
@@ -197,7 +306,12 @@ const playstylesData = [
         "desc": "Player has exceptional performance when heading the ball.",
         "lvl1": "Header shot, passes and clearances are slightly faster and more accurate.",
         "lvl2": "Header shots, passes and clearances are faster and even more accurate.",
-        "lvl3": "Header shots, passes and clearances are exceptionally fast and very accurate."
+        "lvl3": "Header shots, passes and clearances are exceptionally fast and very accurate.",
+        "positions": [
+            "CB",
+            "ST"
+        ],
+        "activation": "Performing a header toward goal or during clearance."
     },
     {
         "name": "Deflector",
@@ -207,7 +321,11 @@ const playstylesData = [
         "desc": "Goalkeeper has the ability to deflect the ball far, wide and into safer areas.",
         "lvl1": "Performs deflection saves into safer areas with increased ball speed.",
         "lvl2": "Performs deflection saves into safer areas with even faster ball speed.",
-        "lvl3": "Performs deflection saves into safer areas or towards free teammates with even greater ball speed."
+        "lvl3": "Performs deflection saves into safer areas or towards free teammates with even greater ball speed.",
+        "positions": [
+            "GK"
+        ],
+        "activation": "During GK saves."
     },
     {
         "name": "Rush Out",
@@ -217,13 +335,69 @@ const playstylesData = [
         "desc": "Goalkeeper has the ability to quickly rush out of goal to pressure the opponent.",
         "lvl1": "GKs will have increased speed during rush.",
         "lvl2": "GKs will have more increased speed and better auto tackle ability during rush.",
-        "lvl3": "GKs will have greatly increased speed and better auto tackle ability during rush."
+        "lvl3": "GKs will have greatly increased speed and better auto tackle ability during rush.",
+        "positions": [
+            "GK"
+        ],
+        "activation": "Charge GK out aggressively toward the ball."
     }
 ];
 
         var activeCategory = 'ALL';
         var activeTier = 'ALL';
         var searchQuery = '';
+        let activePosition = 'ALL';
+
+        function initializeBrowse(render) {
+            const select = document.getElementById('positionFilter');
+            const positions = [...new Set(playstylesData.flatMap(ps => ps.positions))].sort();
+            positions.forEach(position => select.add(new Option(position, position)));
+
+            function restore() {
+                const params = location.hash.startsWith('#filters?')
+                    ? new URLSearchParams(location.hash.slice(9))
+                    : new URLSearchParams(location.search);
+                const category = params.get('category');
+                const tier = params.get('tier');
+                activePosition = positions.includes(params.get('position')) ? params.get('position') : 'ALL';
+                activeCategory = playstylesData.some(ps => ps.category === category) ? category : 'ALL';
+                activeTier = playstylesData.some(ps => ps.tier === tier) ? tier : 'ALL';
+                searchQuery = params.get('q') || '';
+                document.getElementById('searchInput').value = searchQuery;
+                syncMainFilterButtons('#categoryFilters .btn-filter', btn => btn.dataset.cat === activeCategory);
+                syncMainFilterButtons('#tierFilters .btn-filter', btn => btn.dataset.tier === activeTier);
+            }
+            restore();
+            window.addEventListener('popstate', () => {
+                restore();
+                render();
+            });
+            select.addEventListener('change', () => {
+                activePosition = select.value;
+                render();
+            });
+        }
+
+        function syncBrowseUrl() {
+            document.getElementById('positionFilter').value = activePosition;
+            const url = new URL(location.href);
+            const fields = { category: activeCategory, tier: activeTier, position: activePosition };
+            for (const [key, value] of Object.entries(fields)) {
+                if (value === 'ALL') url.searchParams.delete(key);
+                else url.searchParams.set(key, value);
+            }
+            if (searchQuery) url.searchParams.set('q', searchQuery);
+            else url.searchParams.delete('q');
+            // Local files permit same-document fragment updates only.
+            if (location.protocol === 'file:' && (url.search !== location.search || url.hash.startsWith('#filters?'))) {
+                const params = url.searchParams.toString();
+                url.search = location.search;
+                url.hash = '#filters?' + params;
+            }
+            if (url.href !== location.href) {
+                history.replaceState(history.state, '', url);
+            }
+        }
 
         // Helper to normalize strings for robust accent-insensitive and case-insensitive matching
         function normalizeText(str) {
@@ -274,7 +448,7 @@ const playstylesData = [
         // Show/hide the "Clear All Filters" button
         function updateClearAllVisibility() {
             const btn = document.getElementById('clearAllFilters');
-            const isFiltered = activeCategory !== 'ALL' || activeTier !== 'ALL' || searchQuery !== '';
+            const isFiltered = activePosition !== 'ALL' || activeCategory !== 'ALL' || activeTier !== 'ALL' || searchQuery !== '';
             if (btn) {
                 btn.classList.toggle('visible', isFiltered);
             }
@@ -287,6 +461,7 @@ const playstylesData = [
             container.replaceChildren();
 
             const active = [];
+            if (activePosition !== 'ALL') active.push({ key: 'position', value: activePosition });
             if (activeCategory !== 'ALL') {
                 const button = Array.from(document.querySelectorAll('#categoryFilters [data-cat]')).find(item => item.dataset.cat === activeCategory);
                 active.push({ key: 'category', value: button ? button.textContent.trim() : activeCategory });
@@ -324,6 +499,7 @@ const playstylesData = [
         }
 
         function clearOneFilter(key) {
+            if (key === 'position') activePosition = 'ALL';
             if (key === 'category') {
                 activeCategory = 'ALL';
                 syncMainFilterButtons('#categoryFilters .btn-filter', btn => btn.dataset.cat === 'ALL');
@@ -339,6 +515,7 @@ const playstylesData = [
         }
 
         function clearFilters() {
+            activePosition = 'ALL';
             activeCategory = 'ALL';
             activeTier = 'ALL';
             searchQuery = '';
@@ -352,6 +529,7 @@ const playstylesData = [
         function renderCards() {
             const grid = document.getElementById('playstylesGrid');
             if (!grid) return;
+            syncBrowseUrl();
             grid.innerHTML = '';
 
             const normQuery = normalizeText(searchQuery);
@@ -368,7 +546,7 @@ const playstylesData = [
                                       (ps.lvl3 && normalizeText(ps.lvl3).includes(normQuery)) ||
                                       normalizeText(ps.category).includes(normQuery);
 
-                return matchesCat && matchesTier && matchesSearch;
+                return matchesCat && matchesTier && matchesSearch && (activePosition === 'ALL' || ps.positions.includes(activePosition));
             });
 
             updateResultCount(filtered.length);
@@ -389,11 +567,9 @@ const playstylesData = [
             }
 
             filtered.forEach((ps, index) => {
-                const card = document.createElement('div');
+                const card = document.createElement('a');
                 card.className = 'ps-card animate-on-scroll visible';
                 card.setAttribute('data-ps-name', ps.name);
-                card.setAttribute('role', 'link');
-                card.setAttribute('tabindex', '0');
                 card.setAttribute('aria-label', `View ${ps.name} detailed perk breakdown`);
                 card.style.animation = 'cardEntrance 0.35s ease-out both';
                 card.style.animationDelay = `${(index % 8) * 35}ms`;
@@ -418,14 +594,7 @@ const playstylesData = [
                     </div>
                 `;
 
-                const targetUrl = `${playstylesPrefix}${getPlaystyleSlug(ps.name)}.html`;
-                card.addEventListener('click', () => { window.location.href = targetUrl; });
-                card.addEventListener('keydown', (event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        window.location.href = targetUrl;
-                    }
-                });
+                card.href = `${playstylesPrefix}${getPlaystyleSlug(ps.name)}.html`;
                 grid.appendChild(card);
             });
         }
@@ -468,7 +637,7 @@ const playstylesData = [
                 });
             }, 300);
 
-            // ── Initial render (observer is ready now) ──
+            initializeBrowse(renderCards);
             syncMainFilterButtons('#categoryFilters .btn-filter', button => button.getAttribute('data-cat') === activeCategory);
             syncMainFilterButtons('#tierFilters .btn-filter', button => button.getAttribute('data-tier') === activeTier);
             renderCards();
@@ -496,7 +665,7 @@ const playstylesData = [
             });
 
             document.getElementById('searchInput').addEventListener('input', (e) => {
-                searchQuery = e.target.value.toLowerCase().trim();
+                searchQuery = e.target.value;
                 renderCards();
             });
 
@@ -627,57 +796,6 @@ const playstylesData = [
                 });
             }
 
-            // ── Reusable navigation to a playstyle card ──
-            function scrollToCard(card) {
-                card.classList.add('visible');
-                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-                setTimeout(() => {
-                    card.classList.add('highlighted');
-                    setTimeout(() => {
-                        card.classList.remove('highlighted');
-                    }, 1500);
-                }, 400);
-            }
-
-            function navigateToPlaystyle(playstyleName) {
-                // Reset filters to show all cards so the target card is always rendered
-                activeCategory = 'ALL';
-                activeTier = 'ALL';
-                searchQuery = '';
-                const searchInput = document.getElementById('searchInput');
-                if (searchInput) searchInput.value = '';
-
-                syncMainFilterButtons('#categoryFilters .btn-filter', btn => btn.getAttribute('data-cat') === 'ALL');
-                syncMainFilterButtons('#tierFilters .btn-filter', btn => btn.getAttribute('data-tier') === 'ALL');
-
-                renderCards();
-
-                requestAnimationFrame(() => {
-                    const targetNorm = normalizeText(playstyleName);
-                    const allCards = document.querySelectorAll('.ps-card[data-ps-name]');
-                    for (const card of allCards) {
-                        if (normalizeText(card.getAttribute('data-ps-name')) === targetNorm) {
-                            scrollToCard(card);
-                            return;
-                        }
-                    }
-                });
-            }
-
-            // ── Tier pill click → scroll to card ──
-            const tierPills = document.querySelectorAll('.tier-pill[data-playstyle]');
-            tierPills.forEach(pill => {
-                const playstyleName = pill.getAttribute('data-playstyle');
-                pill.addEventListener('click', () => navigateToPlaystyle(playstyleName));
-                pill.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        navigateToPlaystyle(playstyleName);
-                    }
-                });
-            });
-
             // ── Combo item: basic logo + tier colored name + click to details ──
             const comboItems = document.querySelectorAll('.combo-item[data-ps]');
             comboItems.forEach(item => {
@@ -687,8 +805,6 @@ const playstylesData = [
                 const icon64 = ps ? `${assetPrefix}${ps.imgBase.replace('256', '64')}_0.png` : '';
 
                 item.setAttribute('data-tier', tier);
-                item.setAttribute('tabindex', '0');
-                item.setAttribute('role', 'link');
                 item.setAttribute('aria-label', `View ${psName} details on playstyles page`);
 
                 item.innerHTML = `
@@ -696,15 +812,5 @@ const playstylesData = [
                     <span class="combo-name tier-${tier}">${psName}</span>
                 `;
 
-                const targetUrl = `${playstylesPrefix}${getPlaystyleSlug(psName)}.html`;
-                item.addEventListener('click', () => {
-                    window.location.href = targetUrl;
-                });
-                item.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        window.location.href = targetUrl;
-                    }
-                });
             });
         });

@@ -1792,20 +1792,9 @@ mark {
 }
 
 .ps-quick-summary {
-    display: flex;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    display: grid;
+    gap: .8rem;
     margin-top: 1rem;
-}
-
-.ps-quick-summary span {
-    padding: 0.4rem 0.7rem;
-    border: 1px solid var(--pill-border);
-    border-radius: 999px;
-    background: var(--pill-bg);
-    color: var(--pill-text);
-    font-size: 0.78rem;
 }
 
 /* Footer */
@@ -4180,3 +4169,71 @@ footer {
         transform: none;
     }
 }
+
+.browse-actions {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .65rem 1.25rem;
+    margin: 1rem auto 0;
+}
+.browse-actions a, .compare-table a { color: var(--text-main); }
+.browse-actions .browse-primary {
+    background: var(--accent-green);
+    color: #06140e;
+    border-radius: 999px;
+    padding: .8rem 1.4rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+[data-theme="light"] .browse-primary { background: #89edb6; }
+a.ps-card { color: inherit; }
+a.ps-card, a.combo-item, a.tier-pill { text-decoration: none; }
+.browse-field {
+    display: grid;
+    gap: .35rem;
+    font-size: .88rem;
+    font-weight: 650;
+    color: var(--text-main);
+}
+.browse-field select {
+    min-height: 44px;
+    max-width: 100%;
+    font: inherit;
+    padding: .5rem .75rem;
+    border: 1px solid var(--border-color);
+    border-radius: .65rem;
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+.compare-panel {
+    padding: clamp(.75rem, 2vw, 1.5rem);
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    border-radius: 1rem;
+}
+.compare-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .7rem;
+}
+.compare-table {
+    width: 100%;
+    margin-top: 1rem;
+    table-layout: fixed;
+    border-collapse: collapse;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+}
+.compare-table :is(td, th) {
+    text-align: start;
+    vertical-align: top;
+    padding: .75rem clamp(.25rem, 1vw, 1rem);
+    border-top: 1px solid var(--border-color);
+}
+.compare-table tr > :first-child { width: 21%; }
+.ps-quick-summary strong { display: block; margin-bottom: .2rem; }
+.ps-quick-summary .ps-pos-pill { display: inline-flex; margin: .15rem; }
+.ps-preview-showcase figcaption { margin-top: .5rem; color: var(--text-muted); }

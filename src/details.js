@@ -2,50 +2,6 @@
 // FC Mobile Playstyles - Full Detailed Breakdown Controller
 // ============================================================================
 
-// Recommended squad positions mapping for each playstyle
-const recommendedPositions = {
-    "Finesse Expert": ["ST", "LW / RW", "CAM"],
-    "Trickster": ["ST", "LW / RW"],
-    "Rapid": ["LW / RW", "ST", "LM / RM"],
-    "Clinical Finisher": ["ST"],
-    "Power Shot": ["ST", "CAM"],
-    "Penalty Expert": ["Penalty Taker"],
-    "Chip Shot": ["ST", "LW / RW"],
-    "Dead Ball": ["Free Kick Taker"],
-    "Tiki Taka": ["CM", "CAM"],
-    "Bullet Pass": ["CM", "CDM"],
-    "Whipped Cross": ["LM / RM", "LB / RB", "Corner Taker"],
-    "Incisive Through Pass": ["CAM"],
-    "Driven Lob Through": ["CAM", "CM"],
-    "Anticipate": ["CB", "CDM", "LB / RB"],
-    "Guardian": ["CB", "CDM"],
-    "Slide Tackle": ["CB", "LB / RB"],
-    "Accelerator": ["LM / RM", "LB / RB"],
-    "Relentless": ["CM", "CDM", "LB / RB"],
-    "Bruiser": ["CB", "CDM", "ST"],
-    "Precision Header": ["CB", "ST"],
-    "Deflector": ["GK"],
-    "Rush Out": ["GK"]
-};
-
-// Reuse globals from script.js if already declared; otherwise define them.
-// Using var to avoid 'let' re-declaration SyntaxError when both scripts load.
-if (typeof activeCategory === 'undefined') var activeCategory = 'ALL';
-if (typeof activeTier === 'undefined') var activeTier = 'ALL';
-if (typeof searchQuery === 'undefined') var searchQuery = '';
-
-if (typeof normalizeText === 'undefined') {
-    var normalizeText = function(str) {
-        if (!str) return '';
-        return str
-            .toString()
-            .toLowerCase()
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .trim();
-    };
-}
-
 function updateResultCount(count) {
     const el = document.getElementById('resultCount');
     if (!el) return;
@@ -54,40 +10,6 @@ function updateResultCount(count) {
     } else {
         el.textContent = `Showing ${count} of ${playstylesData.length} playstyles`;
     }
-}
-
-function updateClearAllVisibility() {
-    const btn = document.getElementById('clearAllFilters');
-    const isFiltered = activeCategory !== 'ALL' || activeTier !== 'ALL' || searchQuery !== '';
-    if (btn) btn.classList.toggle('visible', isFiltered);
-    updateDetailedActiveFilters();
-}
-
-function updateDetailedActiveFilters() {
-    const container = document.getElementById('activeFilters');
-    if (!container) return;
-    container.replaceChildren();
-    const active = [];
-    if (activeCategory !== 'ALL') {
-        const button = Array.from(document.querySelectorAll('#categoryFilters [data-cat]')).find(item => item.dataset.cat === activeCategory);
-        active.push({ key: 'category', value: button ? button.textContent.trim() : activeCategory });
-    }
-    if (activeTier !== 'ALL') active.push({ key: 'tier', value: `${activeTier}-Tier` });
-    if (searchQuery) active.push({ key: 'search', value: `Search: ${searchQuery}` });
-
-    active.forEach(filter => {
-        const chip = document.createElement('span');
-        chip.className = 'active-filter-chip';
-        const label = document.createElement('span');
-        label.textContent = filter.value;
-        const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.dataset.removeFilter = filter.key;
-        remove.setAttribute('aria-label', `Remove ${filter.value} filter`);
-        remove.textContent = '×';
-        chip.append(label, remove);
-        container.append(chip);
-    });
 }
 
 function escapeDetailedHTML(value) {
@@ -105,6 +27,7 @@ function highlightDetailedMatch(value, query) {
 }
 
 function clearDetailedOneFilter(key) {
+    if (key === 'position') activePosition = 'ALL';
     if (key === 'category') {
         activeCategory = 'ALL';
         syncDetailedFilterButtons('#categoryFilters .btn-filter', btn => btn.dataset.cat === 'ALL');
@@ -120,6 +43,7 @@ function clearDetailedOneFilter(key) {
 }
 
 function clearDetailedFilters() {
+    activePosition = 'ALL';
     activeCategory = 'ALL';
     activeTier = 'ALL';
     searchQuery = '';
@@ -141,6 +65,7 @@ function syncDetailedFilterButtons(selector, isSelected) {
 function renderDetailedCards() {
     const grid = document.getElementById('detailedGrid');
     if (!grid) return;
+    syncBrowseUrl();
     grid.innerHTML = '';
 
     const normQuery = normalizeText(searchQuery);
@@ -157,7 +82,7 @@ function renderDetailedCards() {
                               (ps.lvl3 && normalizeText(ps.lvl3).includes(normQuery)) ||
                               normalizeText(ps.category).includes(normQuery);
 
-        return matchesCat && matchesTier && matchesSearch;
+        return matchesCat && matchesTier && matchesSearch && (activePosition === 'ALL' || ps.positions.includes(activePosition));
     });
 
     updateResultCount(filtered.length);
@@ -180,9 +105,10 @@ function renderDetailedCards() {
     }
 
     filtered.forEach((ps, index) => {
-        const card = document.createElement('div');
+        const card = document.createElement('a');
+        card.href = `playstyles/${getPlaystyleSlug(ps.name)}.html`;
+        card.setAttribute('aria-label', `View ${ps.name} details`);
         card.className = 'ps-card ps-card-detailed animate-on-scroll visible';
-        card.setAttribute('role', 'listitem');
         card.setAttribute('data-ps-name', ps.name);
         card.id = `ps-${normalizeText(ps.name).replace(/\s+/g, '-')}`;
         card.style.animation = 'cardEntrance 0.35s ease-out both';
@@ -203,7 +129,7 @@ function renderDetailedCards() {
             `
             : '';
 
-        const recPositions = recommendedPositions[ps.name] || [];
+        const recPositions = ps.positions;
         const recHtml = recPositions.length > 0
             ? `
                 <div class="ps-recommended-badge">
@@ -247,7 +173,7 @@ function renderDetailedCards() {
 
             ${recHtml}
             <div style="margin-top: 1rem; text-align: right;">
-                <a href="playstyles/${ps.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}.html" class="view-details-btn" style="text-decoration: none;">Dedicated Page &rarr;</a>
+                <span class="view-details-btn">Dedicated Page &rarr;</span>
             </div>
         `;
 
@@ -262,18 +188,6 @@ function renderDetailedCards() {
 function scrollToTargetPlaystyle(targetName) {
     if (!targetName) return;
     const targetNorm = normalizeText(targetName);
-
-    // Reset filters to ALL so the target is rendered
-    activeCategory = 'ALL';
-    activeTier = 'ALL';
-    searchQuery = '';
-    const searchInput = document.getElementById('searchInput');
-    if (searchInput) searchInput.value = '';
-
-    syncDetailedFilterButtons('#categoryFilters .btn-filter', btn => btn.getAttribute('data-cat') === 'ALL');
-    syncDetailedFilterButtons('#tierFilters .btn-filter', btn => btn.getAttribute('data-tier') === 'ALL');
-
-    renderDetailedCards();
 
     requestAnimationFrame(() => {
         setTimeout(() => {
@@ -326,6 +240,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }, 300);
 
+    initializeComparison();
+    initializeBrowse(renderDetailedCards);
+
     // Initial render
     syncDetailedFilterButtons('#categoryFilters .btn-filter', button => button.getAttribute('data-cat') === activeCategory);
     syncDetailedFilterButtons('#tierFilters .btn-filter', button => button.getAttribute('data-tier') === activeTier);
@@ -337,7 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const hash = window.location.hash ? decodeURIComponent(window.location.hash.substring(1).replace(/-/g, ' ')) : null;
     const initialTarget = targetPsParam || hash;
 
-    if (initialTarget) {
+    if (initialTarget && playstylesData.some(ps => normalizeText(ps.name) === normalizeText(initialTarget))) {
         scrollToTargetPlaystyle(initialTarget);
     }
 
@@ -359,7 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.getElementById('searchInput').addEventListener('input', (e) => {
-        searchQuery = e.target.value.toLowerCase().trim();
+        searchQuery = e.target.value;
         renderDetailedCards();
     });
 
@@ -463,3 +380,39 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+
+function initializeComparison() {
+    const first = document.getElementById('compareFirst');
+    const second = document.getElementById('compareSecond');
+    const level = document.getElementById('compareLevel');
+    const table = document.querySelector('.compare-table');
+    const styles = [...playstylesData].sort((a, b) => a.name.localeCompare(b.name));
+
+    for (const style of styles) {
+        first.add(new Option(style.name, style.name));
+        second.add(new Option(style.name, style.name));
+    }
+    first.value = 'Finesse Expert';
+    second.value = 'Power Shot';
+
+    function renderComparison() {
+        const pair = [first, second].map(select => styles[select.selectedIndex]);
+        for (const [select, other] of [[first, second], [second, first]]) {
+            for (const option of select.options) option.disabled = option.value === other.value;
+        }
+        table.tHead.innerHTML = `<tr><td></td>${pair.map(ps =>
+            `<th scope="col"><a href="playstyles/${getPlaystyleSlug(ps.name)}.html">${escapeHTML(ps.name)}</a></th>`
+        ).join('')}</tr>`;
+        const fields = [
+            [level.selectedOptions[0].text + ' perk', ps => ps[level.value] || 'Unavailable'],
+            ['Activation', ps => ps.activation],
+            ['Positions', ps => ps.positions.join(', ')]
+        ];
+        table.tBodies[0].innerHTML = fields.map(([label, value]) =>
+            `<tr><th scope="row">${label}</th>${pair.map(ps => `<td>${escapeHTML(value(ps))}</td>`).join('')}</tr>`
+        ).join('');
+    }
+
+    for (const select of [first, second, level]) select.addEventListener('change', renderComparison);
+    renderComparison();
+}

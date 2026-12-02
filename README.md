@@ -8,7 +8,7 @@
 
 A comprehensive, high-performance web guide dedicated exclusively to **EA SPORTS FC Mobile PlayStyles**, tailored specifically for mobile touch controls, gesture inputs, and pitch mechanics. 
 
-Features an **Interactive PlayStyles Meta Tier Guide**, category and tier filters, instant search, full 3-level perk comparisons (**Silver / Level 1**, **Gold / Level 2**, and **Violet / Level 3**), dedicated single-page breakdowns for all 22 PlayStyles with video previews, recommended squad combinations, gesture execution guides, and core in-game card mechanics.
+Features an **Interactive PlayStyles Meta Tier Guide**, category, tier, and position filters, instant search, full 3-level perk comparisons (**Silver / Level 1**, **Gold / Level 2**, and **Violet / Level 3**), dedicated single-page breakdowns for all 22 PlayStyles with gesture illustrations, recommended squad combinations, gesture execution guides, and core in-game card mechanics.
 
 ---
 
@@ -37,10 +37,11 @@ Features an **Interactive PlayStyles Meta Tier Guide**, category and tier filter
 * **Mobile-Ready Layout**: Phone-friendly spacing and readable detail pages, touch-sized controls, horizontally scrollable filter and breadcrumb rows, and safe-area-aware floating controls. Touch devices do not retain hover lift effects after taps.
 * **Compact Mobile Navigation**: A keyboard-accessible section menu replaces the horizontally scrolling navigation on smaller screens and closes after navigation or Escape.
 * **3-Level Perk Progression**: Comprehensive breakdown of Silver (Level 1), Gold (Level 2), and Violet (Level 3) perks for every PlayStyle.
-* **Dedicated Deep-Dive Pages**: 22 standalone pages (`src/playstyles/*.html`) detailing tactical meta fit, recommended positions, gesture executions, pro-tips, and video previews.
+* **Dedicated Deep-Dive Pages**: 22 standalone pages (`src/playstyles/*.html`) detailing tactical meta fit, recommended positions, gesture executions, pro-tips, and gesture illustrations.
 * **Gesture Execution Guide**: Practical touch control instructions for every trait (swipes, taps, and skill triggers).
 * **Instant Diacritic-Resilient Search & Shortcuts**: Real-time filtering across names, descriptions, categories, and perks. Press `/` anywhere to focus search and `Esc` to clear.
-* **Category & Tier Filter Controls**: Filter simultaneously by category pills and tier pills with instant result counts and quick reset.
+* **Shareable filters**: Combine a search term with category, tier, and position or role. Copy the filtered URL or return to the results with Back.
+* **PlayStyle comparison**: Choose two traits in the full catalog to compare their Silver, Gold, or Violet perks, activation conditions, and recommended positions.
 * **Search Feedback**: Matching text is highlighted, active filters appear as removable chips, and the empty state offers a one-tap reset.
 * **Focused Detail Pages**: Each PlayStyle opens with a quick tier and position summary, followed by collapsible level details and gameplay guidance.
 * **Tactical Squad Combinations**: Optimal PlayStyle configurations for every pitch position (LW, RW, ST, CAM, CM, LM, RM, CDM, CB, LB, RB, GK) with official logos and tier badges.
@@ -163,7 +164,7 @@ Playstyles site/
 │   ├── playstyle_256_*_1.png     # 22 Level 1 (Silver) Icons (256x256)
 │   ├── playstyle_256_*_2.png     # 22 Level 2 (Gold) Icons (256x256)
 │   ├── playstyle_256_*_3.png     # 22 Level 3 (Violet) Icons (256x256)
-│   └── playstyle_video_preiview_*.png # 22 Video Preview Illustrations
+│   └── playstyle_video_preiview_*.png # 22 Gesture Illustrations
 ├── index.html                    # Main PlayStyles Guide, Meta Tier List & Combos (Root Entry)
 ├── src/                          # Web Application Sources
 │   ├── playstyles/               # 22 Dedicated Individual PlayStyle Detail Pages
