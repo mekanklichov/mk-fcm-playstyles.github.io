@@ -73,14 +73,16 @@ function renderDetailedCards() {
     const filtered = playstylesData.filter(ps => {
         const matchesCat = activeCategory === 'ALL' || ps.category === activeCategory;
         const matchesTier = activeTier === 'ALL' || ps.tier === activeTier;
-
+        const localized = field => window.getPlaystyleLocaleText
+            ? window.getPlaystyleLocaleText(ps.name, field, ps[field])
+            : ps[field];
+        const localizedCategory = window.getPlaystyleLocaleCategory
+            ? window.getPlaystyleLocaleCategory(ps.category)
+            : ps.category;
         const matchesSearch = !normQuery ||
                               normalizeText(ps.name).includes(normQuery) ||
-                              normalizeText(ps.desc).includes(normQuery) ||
-                              normalizeText(ps.lvl1).includes(normQuery) ||
-                              normalizeText(ps.lvl2).includes(normQuery) ||
-                              (ps.lvl3 && normalizeText(ps.lvl3).includes(normQuery)) ||
-                              normalizeText(ps.category).includes(normQuery);
+                              [localized('desc'), localized('lvl1'), localized('lvl2'), localized('lvl3'), localized('activation'), localizedCategory]
+                                  .some(value => value && normalizeText(value).includes(normQuery));
 
         return matchesCat && matchesTier && matchesSearch && (activePosition === 'ALL' || ps.positions.includes(activePosition));
     });
@@ -431,7 +433,12 @@ function initializeComparison() {
 
     function renderOptions() {
         const query = normalizeText(search.value);
-        const matches = styles.filter(ps => normalizeText(ps.name + ' ' + ps.category).includes(query));
+        const matches = styles.filter(ps => {
+            const category = window.getPlaystyleLocaleCategory
+                ? window.getPlaystyleLocaleCategory(ps.category)
+                : ps.category;
+            return normalizeText(ps.name + ' ' + ps.category + ' ' + category).includes(query);
+        });
         options.innerHTML = matches.map(ps => {
             const selected = ps === pair[editing];
             const taken = ps === pair[1 - editing];

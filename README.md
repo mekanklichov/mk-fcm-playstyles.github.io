@@ -10,6 +10,8 @@ A comprehensive, high-performance web guide dedicated exclusively to **EA SPORTS
 
 Features an **Interactive PlayStyles Meta Tier Guide**, category, tier, and position filters, instant search, full 3-level perk comparisons (**Silver / Level 1**, **Gold / Level 2**, and **Violet / Level 3**), dedicated single-page breakdowns for all 22 PlayStyles with gesture illustrations, recommended squad combinations, gesture execution guides, and core in-game card mechanics.
 
+The site is available in **English and Uzbek**. Uzbek uses the renewed Latin alphabet: sh → ş, ch → ç, o' → ö, and g' → ğ. Use the language selector in the page header; the selection is remembered in your browser.
+
 ---
 
 ## 📑 Table of Contents
@@ -173,6 +175,7 @@ Playstyles site/
 │   │   └── ... (20 more pages)
 │   ├── playstyles.html           # Full Catalog Overview (All 22 PlayStyles)
 │   ├── theme.js                  # Theme Controller (Light/Dark mode, storage & system sync)
+│   ├── locale.js                 # Language selector and Uzbek renewed-alphabet translations
 │   ├── script.js                 # Main page controller, search & filter logic
 │   ├── details.js                # Catalog page controller & deep-linking handler
 │   └── style.css                 # Dual-theme iOS Liquid Glass design system & animations
