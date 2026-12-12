@@ -5,12 +5,13 @@
 [![Performance Tiers](https://img.shields.io/badge/Levels-Silver%20%7C%20Gold%20%7C%20Violet-c084fc.svg?style=flat-square)](#-performance-level-hierarchy)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Pure%20Vanilla%20JS%2FCSS)-brightgreen.svg?style=flat-square)](#-technical-architecture)
 [![Offline Ready](https://img.shields.io/badge/Offline-file%3A%2F%2F%20Compatible-blueviolet.svg?style=flat-square)](#-quick-start--how-to-use)
+[![Languages](https://img.shields.io/badge/Languages-English%20%7C%20O'zbek%20(Renewed%20Latin)-00d4ff.svg?style=flat-square)](#-features)
 
 A comprehensive, high-performance web guide dedicated exclusively to **EA SPORTS FC Mobile PlayStyles**, tailored specifically for mobile touch controls, gesture inputs, and pitch mechanics. 
 
 Features an **Interactive PlayStyles Meta Tier Guide**, category, tier, and position filters, instant search, full 3-level perk comparisons (**Silver / Level 1**, **Gold / Level 2**, and **Violet / Level 3**), dedicated single-page breakdowns for all 22 PlayStyles with gesture illustrations, recommended squad combinations, gesture execution guides, and core in-game card mechanics.
 
-The site is available in **English and Uzbek**. Uzbek uses the renewed Latin alphabet: sh → ş, ch → ç, o' → ö, and g' → ğ. Use the language selector in the page header; the selection is remembered in your browser.
+The site is fully localized in **English and Uzbek** across the main guide, full catalog and comparison tool, and all 22 dedicated PlayStyle detail pages. Uzbek uses the renewed Latin alphabet (`sh` → `ş`, `ch` → `ç`, `o'` → `ö`, `g'` → `ğ`). Use the language selector in the page header; your choice is saved in `localStorage` and carried across pages via `?lang=uz`, and Uzbek search matches both renewed (`ş/ç/ö/ğ`) and traditional (`sh/ch/o'/g'`) Latin spellings.
 
 ---
 
@@ -41,7 +42,8 @@ The site is available in **English and Uzbek**. Uzbek uses the renewed Latin alp
 * **3-Level Perk Progression**: Comprehensive breakdown of Silver (Level 1), Gold (Level 2), and Violet (Level 3) perks for every PlayStyle.
 * **Dedicated Deep-Dive Pages**: 22 standalone pages (`src/playstyles/*.html`) detailing tactical meta fit, recommended positions, gesture executions, pro-tips, and gesture illustrations.
 * **Gesture Execution Guide**: Practical touch control instructions for every trait (swipes, taps, and skill triggers).
-* **Instant Diacritic-Resilient Search & Shortcuts**: Real-time filtering across names, descriptions, categories, and perks. Press `/` anywhere to focus search and `Esc` to clear.
+* **Bilingual Localization (English & Uzbek)**: Complete Uzbek translation in the renewed Latin alphabet (`ş`, `ç`, `ö`, `ğ`) covering UI controls, tier rankings, card rules, comparisons, and all 22 PlayStyle detail pages, with `localStorage` and `?lang=uz` link persistence.
+* **Instant Diacritic-Resilient Search & Shortcuts**: Real-time filtering across names, descriptions, categories, and perks—including alphabet-flexible Uzbek matching (`ş`/`sh`, `ç`/`ch`, `ö`/`o'`, `ğ`/`g'`). Press `/` anywhere to focus search and `Esc` to clear.
 * **Shareable filters**: Combine a search term with category, tier, and position or role. Copy the filtered URL or return to the results with Back.
 * **PlayStyle comparison**: Choose two traits in the full catalog to compare their Silver, Gold, or Violet perks, activation conditions, and recommended positions.
 * **Search Feedback**: Matching text is highlighted, active filters appear as removable chips, and the empty state offers a one-tap reset.
@@ -175,7 +177,7 @@ Playstyles site/
 │   │   └── ... (20 more pages)
 │   ├── playstyles.html           # Full Catalog Overview (All 22 PlayStyles)
 │   ├── theme.js                  # Theme Controller (Light/Dark mode, storage & system sync)
-│   ├── locale.js                 # Language selector and Uzbek renewed-alphabet translations
+│   ├── locale.js                 # Full-site Uzbek localization (renewed Latin), switcher & dynamic observer
 │   ├── script.js                 # Main page controller, search & filter logic
 │   ├── details.js                # Catalog page controller & deep-linking handler
 │   └── style.css                 # Dual-theme iOS Liquid Glass design system & animations

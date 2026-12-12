@@ -112,20 +112,28 @@ function renderDetailedCards() {
         card.setAttribute('aria-label', `View ${ps.name} details`);
         card.className = 'ps-card ps-card-detailed animate-on-scroll visible';
         card.setAttribute('data-ps-name', ps.name);
+        if (window.siteLanguage === 'uz') card.dataset.localized = 'uz';
         card.id = `ps-${normalizeText(ps.name).replace(/\s+/g, '-')}`;
         card.style.animation = 'cardEntrance 0.35s ease-out both';
         card.style.animationDelay = `${(index % 8) * 40}ms`;
 
         const tierDisplay = `${ps.tier}-TIER`;
         const logo64 = `../assets/${ps.imgBase.replace('256', '64')}_0.png`;
+        const localized = field => window.getPlaystyleLocaleText
+            ? window.getPlaystyleLocaleText(ps.name, field, ps[field])
+            : ps[field];
+        const localizedDesc = localized('desc');
+        const localizedLvl1 = localized('lvl1');
+        const localizedLvl2 = localized('lvl2');
+        const localizedLvl3 = ps.lvl3 ? localized('lvl3') : null;
 
-        const lvl3Html = ps.lvl3
+        const lvl3Html = localizedLvl3
             ? `
                 <div class="lvl-item">
                     <img class="lvl-icon" src="../assets/${ps.imgBase}_3.png" alt="${ps.name} Violet (Lvl 3)">
                     <div class="lvl-content">
                         <div><span class="lvl-tag lvl-tag-violet">Violet (Lvl 3)</span></div>
-                        <span>${highlightDetailedMatch(ps.lvl3, searchQuery)}</span>
+                        <span>${highlightDetailedMatch(localizedLvl3, searchQuery)}</span>
                     </div>
                 </div>
             `
@@ -152,7 +160,7 @@ function renderDetailedCards() {
                         </div>
                     </div>
                 </div>
-                <div class="ps-desc">“${highlightDetailedMatch(ps.desc, searchQuery)}”</div>
+                <div class="ps-desc">“${highlightDetailedMatch(localizedDesc, searchQuery)}”</div>
             </div>
 
             <div class="ps-levels">
@@ -160,14 +168,14 @@ function renderDetailedCards() {
                     <img class="lvl-icon" src="../assets/${ps.imgBase}_1.png" alt="${ps.name} Silver (Lvl 1)">
                     <div class="lvl-content">
                         <div><span class="lvl-tag lvl-tag-silver">Silver (Lvl 1)</span></div>
-                        <span>${highlightDetailedMatch(ps.lvl1, searchQuery)}</span>
+                        <span>${highlightDetailedMatch(localizedLvl1, searchQuery)}</span>
                     </div>
                 </div>
                 <div class="lvl-item">
                     <img class="lvl-icon" src="../assets/${ps.imgBase}_2.png" alt="${ps.name} Gold (Lvl 2)">
                     <div class="lvl-content">
                         <div><span class="lvl-tag lvl-tag-gold">Gold (Lvl 2)</span></div>
-                        <span>${highlightDetailedMatch(ps.lvl2, searchQuery)}</span>
+                        <span>${highlightDetailedMatch(localizedLvl2, searchQuery)}</span>
                     </div>
                 </div>
                 ${lvl3Html}
@@ -403,6 +411,13 @@ function initializeComparison() {
     function renderCards() {
         cards.innerHTML = pair.map((ps, slot) => {
             const name = escapeHTML(ps.name);
+            const levelKey = 'lvl' + level;
+            const perkText = window.getPlaystyleLocaleText
+                ? window.getPlaystyleLocaleText(ps.name, levelKey, ps[levelKey] || 'Unavailable at this level.')
+                : (ps[levelKey] || 'Unavailable at this level.');
+            const activationText = window.getPlaystyleLocaleText
+                ? window.getPlaystyleLocaleText(ps.name, 'activation', ps.activation)
+                : ps.activation;
             return `<article class="match-card" aria-label="${name}">
                 <div class="match-hero">
                     ${ps.preview ? `<img class="match-scene" src="../assets/${ps.preview}" alt="">` : ''}
@@ -413,8 +428,8 @@ function initializeComparison() {
                     </div>
                     <button type="button" class="change-style" data-slot="${slot}" aria-haspopup="dialog" aria-label="Change ${name}">Change <span aria-hidden="true">⇄</span></button>
                 </div>
-                <div class="match-field match-perk"><h4>${levels[level - 1]} perk</h4><p>${escapeHTML(ps['lvl' + level] || 'Unavailable at this level.')}</p></div>
-                <div class="match-field"><h4>Activation</h4><p>${escapeHTML(ps.activation)}</p></div>
+                <div class="match-field match-perk"><h4>${levels[level - 1]} perk</h4><p>${escapeHTML(perkText)}</p></div>
+                <div class="match-field"><h4>Activation</h4><p>${escapeHTML(activationText)}</p></div>
                 <div class="match-field"><h4>Best positions</h4><div class="match-positions">${ps.positions.map(pos => `<span>${escapeHTML(pos)}</span>`).join('')}</div></div>
                 <a class="match-guide" href="playstyles/${getPlaystyleSlug(ps.name)}.html" aria-label="Open ${name} guide">View guide <span aria-hidden="true"></span></a>
             </article>`;

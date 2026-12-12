@@ -436,6 +436,11 @@ const playstylesData = [
             return str
                 .toString()
                 .toLowerCase()
+                .replace(/ş/g, 'sh')
+                .replace(/ç/g, 'ch')
+                .replace(/ğ/g, 'g')
+                .replace(/ö/g, 'o')
+                .replace(/([og])['’‘ʻʼ]/g, '$1')
                 .normalize('NFD')
                 .replace(/[\u0300-\u036f]/g, '')
                 .trim();
@@ -603,12 +608,16 @@ const playstylesData = [
                 const card = document.createElement('a');
                 card.className = 'ps-card animate-on-scroll visible';
                 card.setAttribute('data-ps-name', ps.name);
+                if (window.siteLanguage === 'uz') card.dataset.localized = 'uz';
                 card.setAttribute('aria-label', `View ${ps.name} detailed perk breakdown`);
                 card.style.animation = 'cardEntrance 0.35s ease-out both';
                 card.style.animationDelay = `${(index % 8) * 35}ms`;
 
                 const tierDisplay = ps.tier === 'SPECIAL' ? 'SPECIAL' : `${ps.tier}-TIER`;
                 const logo64 = `${assetPrefix}${ps.imgBase.replace('256', '64')}_0.png`;
+                const localizedDesc = window.getPlaystyleLocaleText
+                    ? window.getPlaystyleLocaleText(ps.name, 'desc', ps.desc)
+                    : ps.desc;
 
                 card.innerHTML = `
                     <div class="ps-card-top">
@@ -621,7 +630,7 @@ const playstylesData = [
                             </div>
                         </div>
                     </div>
-                    <div class="ps-desc">“${highlightMatch(ps.desc, searchQuery)}”</div>
+                    <div class="ps-desc">“${highlightMatch(localizedDesc, searchQuery)}”</div>
                     <div class="ps-card-action">
                         <span class="view-details-btn">View details <span aria-hidden="true">→</span></span>
                     </div>

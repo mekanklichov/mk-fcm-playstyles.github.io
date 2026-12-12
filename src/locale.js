@@ -4,6 +4,7 @@
         .replace(/sh/gi, match => match[0] === match[0].toUpperCase() ? 'Ş' : 'ş')
         .replace(/ch/gi, match => match[0] === match[0].toUpperCase() ? 'Ç' : 'ç')
         .replace(/([oOgG])['’‘ʻʼ]/g, (_, letter) => ({ o: 'ö', O: 'Ö', g: 'ğ', G: 'Ğ' })[letter]);
+    const uz = renewedAlphabet;
 
     const currentLanguage = (() => {
         const requested = new URLSearchParams(window.location.search).get('lang');
@@ -24,6 +25,9 @@
 
     const ui = {
         'FC Mobile - Ultimate Playstyles Guide': 'FC Mobile — PlayStyles bo‘yicha to‘liq qo‘llanma',
+        'FC Mobile Playstyles': 'FC Mobile PlayStyle’lari',
+        'FCM Playstyles • Details': 'FCM PlayStyles • Tafsilotlar',
+        'PlayStyles': 'PlayStyle’lar',
         'Complete Interactive Guide & Meta Analysis': 'To‘liq interaktiv qo‘llanma va meta tahlil',
         'Overview': 'Umumiy ma’lumot',
         'Overview & Performance Levels': 'Umumiy ma’lumot va darajalar',
@@ -82,7 +86,7 @@
         'Max - 1 & Max - 2 OVR Cards': 'Maksimumdan 1–2 OVR past kartalar',
         'Cards 1 and 2 tiers below max feature': 'Maksimumdan bir yoki ikki daraja past kartalarda quyidagilardan biri bo‘ladi:',
         'Max - 3 OVR Cards': 'Maksimumdan 3 OVR past kartalar',
-        'Cards 3 tiers below max feature': 'Maksimumdan uch daraja past kartalarda quyidagisi bo‘ladi:',
+        'Cards 3 tiers below max feature': 'Maksimumdan uch daraja past kartalarda quyidagi bo‘ladi:',
         '1 Violet + 1 Silver': '1 ta Binafsha + 1 ta Kumush',
         '2 Gold': '2 ta Oltin',
         '1 Violet': '1 ta Binafsha',
@@ -100,9 +104,14 @@
         'Full Level 1 (Silver), Level 2 (Gold) & Level 3 (Violet) Analysis': '1-daraja (Kumush), 2-daraja (Oltin) va 3-darajaning (Binafsha) to‘liq tahlili',
         'Performance Level Hierarchy': 'Darajalar tartibi',
         'Back to Main Guide & Tier List': 'Asosiy qo‘llanma va reytingga qaytish',
+        '← Back to Main Guide & Tier List': '← Asosiy qo‘llanma va reytingga qaytish',
         'Main Guide': 'Asosiy qo‘llanma',
+        '← Main Guide': '← Asosiy qo‘llanma',
         'Return to Main Guide, Tier List & Combos': 'Asosiy qo‘llanma, reyting va tarkibga qaytish',
+        '← Return to Main Guide, Tier List & Combos': '← Asosiy qo‘llanma, reyting va tarkibga qaytish',
         'Return to Main Tier List & Guide': 'Asosiy reyting va qo‘llanmaga qaytish',
+        '← Return to Main Tier List & Guide': '← Asosiy reyting va qo‘llanmaga qaytish',
+        'Card Rules': 'Karta qoidalari',
         'Level progression and perk breakdown': 'Darajalar va bonuslar tafsiloti',
         'Gameplay tips and squad fit': 'O‘yin maslahatlari va tarkibga mosligi',
         'Squad Deployment': 'Tarkibda qo‘llash',
@@ -133,11 +142,10 @@
         'View guide': 'Qo‘llanmani ko‘rish',
         'No matching PlayStyles. Try another name or category.': 'Mos PlayStyle topilmadi. Boshqa nom yoki turkum qidiring.',
         'Browse PlayStyles': 'PlayStyle’larni ko‘rish',
-        'Compare PlayStyles': 'PlayStyle’larni taqqoslash',
         'Tier list': 'Darajalar reytingi',
         'Penalty Taker': 'Penalti tepuvchi',
         'Free Kick Taker': 'Jarima zarbasi tepuvchi',
-        'Corner Taker': 'Burchak zarbasini tepuvchi',
+        'Corner Taker': 'Burchak zarbasi tepuvchi',
         'Optimal squad positions for maximum competitive impact on pitch:': 'Maydonda eng yaxshi natija uchun mos pozitsiyalar:',
         'Pro Gameplay Tip': 'O‘yin bo‘yicha maslahat',
         'Touch Controls Pro-Tip': 'Sensorli boshqaruv bo‘yicha maslahat',
@@ -152,13 +160,27 @@
         'Tactical Role': 'Taktik vazifa',
         'Tactical Flexibility': 'Moslashuvchan taktika',
         'Theme': 'Mavzu',
+        'Switch to light theme': 'Kunduzgi mavzuga o‘tish',
+        'Switch to dark theme': 'Tungi mavzuga o‘tish',
+        'Switch theme': 'Mavzuni almashtirish',
+        'Light mode': 'Kunduzgi rejim',
+        'Dark mode': 'Tungi rejim',
         'No PlayStyles found': 'PlayStyle topilmadi',
         'Try another search or remove one of the active filters.': 'Boshqa so‘zni qidiring yoki faol filtrlardan birini olib tashlang.',
         'Clear search and filters': 'Qidiruv va filtrlarni tozalash',
         'Dedicated Page →': 'Batafsil sahifa →',
+        'View details': 'Batafsil ko‘rish',
+        'Gesture illustration': 'Boshqaruv tasviri',
         'Language': 'Til',
         'Section navigation': 'Bo‘limlar navigatsiyasi',
         'Open section navigation': 'Bo‘limlar menyusini ochish',
+        'Close section navigation': 'Bo‘limlar menyusini yopish',
+        'Breadcrumb navigation': 'Sahifa yo‘lagi navigatsiyasi',
+        'Category filters': 'Turkum filtrlari',
+        'Tier filters': 'Daraja filtrlari',
+        'Active filters': 'Faol filtrlar',
+        'Unavailable at this level.': 'Bu darajada mavjud emas.',
+        'SPECIAL': 'MAXSUS',
         'Back to top': 'Sahifa boshiga',
         'Detailed playstyle perk cards': 'PlayStyle bonuslarining batafsil kartalari',
         'PlayStyle quick summary': 'PlayStyle qisqa xulosasi',
@@ -173,21 +195,21 @@
     };
 
     const p = {
-        'Finesse Expert': ['O‘yinchi darvozabon yonidan to‘pni aniq burab darvozaga yo‘llay oladi.', ['Nozik zarbalar tezroq, burama va aniqroq bo‘ladi.', 'Nozik zarbalar yanada tez, burama va aniq bo‘ladi.', 'Nozik zarbalar juda tez, burama va aniq bo‘ladi.'], 'Qanotdan ichkariga burilib, uzoq burchakka zarba berishda foydali. Burama zarba kuchli darvozabonlarni ham chalg‘itadi.', 'Uzoq burchakka burama zarba berilganda.', 'Zarba tugmasini pastga suring.'],
-        'Clinical Finisher': ['O‘yinchi yaqin va o‘rta masofadan to‘pni darvozaga aniq joylay oladi.', ['Yaqin va o‘rta masofadagi oddiy zarbalar aniqroq va tezroq bo‘ladi.', 'Yaqin va o‘rta masofadagi oddiy zarbalar yanada aniq va tez bo‘ladi.', 'Yaqin va o‘rta masofadagi oddiy zarbalar juda aniq va tez bo‘ladi.'], 'Jarima maydonida tez va aniq zarba berishga yordam beradi. Himoyachilar to‘sishga ulgurmasidan to‘pni darvozaga yo‘llang.', 'Jarima maydoni ichidan tez, yerlatib zarba berilganda.', 'Jarima maydoni ichida zarba tugmasini qisqa bosing.'],
-        'Power Shot': ['O‘yinchi kuchli va aniq zarbalar bera oladi.', ['Kuchli zarbalarning aniqligi va tezligi oshadi.', 'Kuchli zarba tezlashib, to‘p pastroq uchadi.', 'Kuchli zarba ancha tezlashib, to‘p pastroq uchadi.'], 'Ochiq joydan berilgan kuchli zarba darvozabonni qaytarishga majbur qilishi mumkin. Darvozaga qaragan holatda foydalaning.', 'Kuchli zarba darvoza tomon yo‘llanganda.', 'Zarba tugmasini o‘ngga suring.'],
-        'Penalty Expert': ['O‘yinchi penalti tepishda juda aniq.', ['Penalti zarbalarining aniqligi va tezligi oshadi.', 'Penalti zarbasi aniqroq va tezroq bo‘ladi; nishon nuqtasi ko‘rsatiladi.', 'Penalti zarbasi yanada aniq va tez bo‘ladi; nishon nuqtasi ko‘rsatiladi.'], 'Nishon barqarorligi va aniqlikni oshirib, muhim penaltilarda xatoni kamaytiradi.', 'Penalti tepilayotganda.', 'Barmoqni tanlangan burchak tomon suring.', 'Penalti tepuvchi mutaxassisi', 'Muhim penaltilar va turnir seriyalarida foydali. Jamoaning asosiy penalti tepuvchisiga biriktiring.'],
-        'Chip Shot': ['O‘yinchi darvozabon ustidan oshirib zarba berishda mahoratli.', ['Oshirma zarbalar aniqroq, tezroq va pasayuvchi trayektoriyaga ega.', 'Oshirma zarbalarning aniqligi va tezligi yanada oshadi.', 'Oshirma zarbalarning aniqligi va tezligi juda oshadi.'], 'Oldinga chiqqan darvozabon ustidan to‘pni oshiring. Darvozabon chiziqdan chiqqan paytni aniq tanlang.', 'To‘p darvozabon ustidan oshirib tepilganda.', 'Darvozabon oldinga chiqqanda zarba tugmasini yuqoriga torting.', 'Darvozabon chiqishiga qarshi', 'Oldinga chiqadigan darvozabonlarga qarshi foydali. Tezkor hujumchi yoki qanot o‘yinchisi bilan uyg‘unlashtiring.'],
-        'Dead Ball': ['O‘yinchi jarima zarbalarini yuqori aniqlikda tepa oladi.', ['Jarima zarbalarining aniqligi va tezligi oshadi.', 'Uzoq jarima zarbalari aniqroq, tezroq va buramaliroq bo‘ladi.', 'To‘p tez uchib, kutilmagan pasayish va yo‘nalish o‘zgarishlariga ega yangi zarba ochiladi.'], 'Himoya devori atrofidan burama zarba bering. Yuqori darajada to‘pning keskin pasayishi kutilmagan trayektoriya yaratadi.', 'Jarima zarbasi tepilayotganda.', 'Jarima zarbasi paytida egri chiziq chizing.', 'Jarima zarbasi mutaxassisi', 'Jarima maydoni tashqarisidagi to‘g‘ridan-to‘g‘ri zarbalarni xavfli qiladi. Jamoaning asosiy jarima zarbasi tepuvchisiga mos.'],
+        'Finesse Expert': ['O‘yinchi darvozabon yonidan to‘pni aniq burab darvozaga yo‘llay oladi.', ['Nozik zarbalar biroz tezroq, ko‘proq burama va aniqroq bo‘ladi.', 'Nozik zarbalar yanada tezroq, ko‘proq burama va aniqroq bo‘ladi.', 'Nozik zarbalar juda tez, ko‘proq burama va yanada aniqroq bo‘ladi.'], 'Qanotdan ichkariga burilib, uzoq burchakka zarba berishda foydali. Burama zarba kuchli darvozabonlarni ham chalg‘itadi.', 'Uzoq burchakka burama zarba berilganda.', 'Zarba tugmasini pastga suring.'],
+        'Clinical Finisher': ['O‘yinchi yaqin va o‘rta masofadan to‘pni darvozaga aniq joylay oladi.', ['Yaqin va o‘rta masofadagi oddiy zarbalar aniqroq va tezroq bo‘ladi.', 'Yaqin va o‘rta masofadagi oddiy zarbalar yanada aniq va tez bo‘ladi.', 'Yaqin va o‘rta masofadagi oddiy zarbalar juda aniq va tez bo‘ladi.'], 'Jarima maydonida tez va aniq zarba berishga yordam beradi. Himoyachilar to‘sishga ulgurmasidan to‘pni darvozaga yo‘llang.', 'Jarima maydoni ichidan tez, yerlatib zarba berilganda.', 'Jarima maydoni ichida zarba tugmasini bosib turmasdan qisqa bosing.'],
+        'Power Shot': ['O‘yinchi kuchli va aniq zarbalar bera oladi.', ['Kuchli zarbalarning aniqligi va tezligi oshadi.', 'Kuchli zarbalarning aniqligi va tezligi yanada oshadi, zarba animatsiyasi tezlashadi va to‘p nishonda qolishi uchun pastroq uchadi.', 'Kuchli zarbalarning aniqligi va tezligi ancha oshadi, zarba animatsiyasi yanada tezlashadi va to‘p nishonda qolishi uchun pastroq uchadi.'], 'Ochiq joydan berilgan kuchli zarba darvozabonni qaytarishga majbur qilishi mumkin. Darvozaga qaragan holatda foydalaning.', 'Kuchli zarba darvoza tomon yo‘llanganda.', 'Zarba tugmasini o‘ngga suring.'],
+        'Penalty Expert': ['O‘yinchi penalti tepishda juda aniq.', ['Penalti zarbalarining aniqligi va tezligi oshadi.', 'Penalti zarbasi yanada aniq va tez bo‘ladi; surishdan so‘ng qizil nishon nuqtasi ko‘rsatiladi.', 'Penalti zarbasi ancha aniq va tez bo‘ladi; surishdan so‘ng qizil nishon nuqtasi ko‘rsatiladi.'], 'Nishon barqarorligi va aniqlikni oshirib, muhim penaltilarda xatoni kamaytiradi.', 'Penalti tepilayotganda.', 'Barmoqni tanlangan burchak tomon suring.', 'Penalti bo‘yicha mutaxassis', 'Muhim penaltilar va turnir seriyalarida foydali. Jamoaning asosiy penalti tepuvchisiga biriktiring.'],
+        'Chip Shot': ['O‘yinchi darvozabon ustidan oshirib zarba berishda mahoratli.', ['Oshirma zarbalar o‘ziga xos pasayuvchi trayektoriyaga ega bo‘lib, aniqligi va tezligi oshadi.', 'Oshirma zarbalar o‘ziga xos pasayuvchi trayektoriyaga ega bo‘lib, aniqligi va tezligi yanada oshadi.', 'Oshirma zarbalar o‘ziga xos pasayuvchi trayektoriyaga ega bo‘lib, aniqligi va tezligi ancha oshadi.'], 'Oldinga chiqqan darvozabon ustidan to‘pni oshiring. Darvozabon chiziqdan chiqqan paytni aniq tanlang.', 'To‘p darvozabon ustidan oshirib tepilganda.', 'Darvozabon oldinga chiqqanda zarba tugmasini yuqoriga torting.', 'Darvozabon chiqishiga qarshi', 'Oldinga chiqadigan darvozabonlarga qarshi foydali. Tezkor hujumchi yoki qanot o‘yinchisi bilan uyg‘unlashtiring.'],
+        'Dead Ball': ['O‘yinchi jarima zarbalarini yuqori aniqlikda tepa oladi.', ['Jarima zarbalarining aniqligi va tezligi oshadi.', 'Jarima zarbalarining aniqligi va tezligi yanada oshadi, uzoq masofada buramasi kuchayadi va surishdan so‘ng qizil nishon nuqtasi ko‘rsatiladi.', 'Shuningdek, to‘p yuqori tezlikda uchib, keskin pasayadigan va kutilmagan yo‘nalishga ega yangi zarba turi ochiladi.'], 'Himoya devori atrofidan burama zarba bering. Yuqori darajada to‘pning keskin pasayishi kutilmagan trayektoriya yaratadi.', 'Jarima zarbasi tepilayotganda.', 'Jarima zarbasi paytida egri chiziq chizing.', 'Jarima zarbasi mutaxassisi', 'Jarima maydoni tashqarisidagi to‘g‘ridan-to‘g‘ri zarbalarni xavfli qiladi. Jamoaning asosiy jarima zarbasi tepuvchisiga mos.'],
         'Trickster': ['O‘yinchi fintlarni samaraliroq bajarib, yakkama-yakka vaziyatlarda himoyachidan o‘ta oladi.', ['To‘pni yaqin tutgan holda fintlar tezroq bajariladi.', 'To‘pni yaqin tutgan holda fintlar yanada tez bajariladi.', 'To‘p nazoratini yo‘qotmasdan fintlar juda tez bajariladi.'], 'Fintlar orasidagi tanaffusni kamaytirib, qanotda himoyachini aldashga yordam beradi. Tez yo‘nalish o‘zgarishlaridan foydalaning.', 'Himoyachini aldash uchun fint bajarilganda.', 'To‘p sizda bo‘lganda sprint tugmasini bosing yoki istalgan tomonga suring.'],
-        'Rapid': ['O‘yinchi sprintda to‘p olib yurish va to‘pni oldinga surishda tez jadallasha oladi.', ['Sprintda to‘p olib yurish tezlashadi.', 'Sprint va to‘pni oldinga surishda tezlanish hamda nazorat oshadi.', 'Sprintda to‘p olib yurish juda tezlashib, nazorat yaxshilanadi.'], 'Ochiq maydonga keskin tezlanib, to‘pni yaqin nazoratda ushlang. Qanotdagi tezlik qarshi hujumlarni xavfli qiladi.', 'To‘p oldinga surilib, tezlik bilan yorib o‘tilganda.', 'Sprint tugmasini bosib turing yoki ochiq maydonda ikki marta bosing.'],
-        'Tiki Taka': ['O‘yinchi yerlatib paslarni tezroq va aniqroq uzata oladi.', ['Yerlatib berilgan paslar tez va aniq bo‘ladi.', 'Yerlatib va yengil ko‘tarib berilgan paslar yanada tez hamda aniq bo‘ladi.', 'Paslar juda tez va aniq bo‘ladi; qabul qiluvchining to‘pni qabul qilish xatosi kamayadi.'], 'Tezkor pas o‘yinida foydali: jamoadoshlar tor hududda bir teginishda pas almashib, pressingdan chiqadi.', 'Jamoadoshlar orasida yerlatib pas uzatilganda.', 'Pas tugmasini bosing yoki ikki marta bosing.'],
+        'Rapid': ['O‘yinchi sprintda to‘p olib yurish va to‘pni oldinga surishda tez jadallasha oladi.', ['Sprintda to‘p olib yurish tezlashadi.', 'Sprint va to‘pni oldinga surishda tezlanish hamda nazorat oshadi.', 'Sprint va to‘pni oldinga surishda tezlanish juda oshadi, to‘p nazorati yanada yaxshilanadi.'], 'Ochiq maydonga keskin tezlanib, to‘pni yaqin nazoratda ushlang. Qanotdagi tezlik qarshi hujumlarni xavfli qiladi.', 'To‘p oldinga surilib, tezlik bilan yorib o‘tilganda.', 'Sprint tugmasini bosib turing yoki ochiq maydonda ikki marta bosing.'],
+        'Tiki Taka': ['O‘yinchi yerlatib paslarni tezroq va aniqroq uzata oladi.', ['Yerlatib berilgan paslar tez va aniq bo‘ladi.', 'Yerlatib va yengil ko‘tarib berilgan paslar yanada tez hamda aniq bo‘ladi.', 'Yerlatib va yengil ko‘tarib berilgan paslar sezilarli tezroq va aniqroq bo‘ladi; qabul qiluvchining xatosi kamayadi.'], 'Tezkor pas o‘yinida foydali: jamoadoshlar tor hududda bir teginishda pas almashib, pressingdan chiqadi.', 'Jamoadoshlar orasida yerlatib pas uzatilganda.', 'Pas tugmasini bosing yoki ikki marta bosing.'],
         'Bullet Pass': ['O‘yinchi kuchli yerlatma paslarni tez va aniq uzata oladi.', ['Pasning aniqligi va tezligi oshadi; qabul qilish qiyinlashmaydi.', 'Pas ancha tez va aniq bo‘ladi; qabul qilish qiyinlashmaydi.', 'Pas juda tez va aniq bo‘ladi; qabul qilish qiyinlashmaydi.'], 'Zich yarim himoya orasidan hujumchiga tez yerlatma pas yetkazadi. Uzoqdan tezkor hujum boshlashga yordam beradi.', 'Kuchli yerlatma pas berilganda.', 'Pas tugmasini chapga suring.'],
-        'Whipped Cross': ['O‘yinchi jarima maydoniga tez va burama uzatmalar bera oladi.', ['Oshirma uzatmalar aniqroq va buramaliroq bo‘ladi; burchak zarbasidagi xato kamayadi.', 'Oshirma va yerlatma uzatmalar tezlashib, aniqligi hamda buramasi oshadi.', 'Barcha uzatmalar tez, aniq va buramali bo‘ladi; burchak zarbasi ham yaxshilanadi.'], 'Qanotdan erta uzatilgan burama to‘p hujumchining boshiga yetib borib, darvozabonni chetda qoldirishi mumkin.', 'Burama uzatma jarima maydoniga yetkazilganda.', 'Qanotdan uzatishda pas tugmasini yuqoriga yoki o‘ngga suring.'],
-        'Incisive Through Pass': ['O‘yinchi sherigi yugurib borishi uchun himoya chizig‘ini yoruvchi pas beradi.', ['Yerlatib yoruvchi paslar aniqroq va tezroq bo‘ladi.', 'Yoruvchi paslar aniqroq va tezroq bo‘ladi; qabul xatosi kamayadi.', 'Yoruvchi paslar juda aniq va tez bo‘ladi; qabul xatosi kamayadi.'], 'To‘pni markaziy himoyachilar orasidan yugurayotgan sherigiga yo‘naltiring. Aniq vaznlangan pas himoya chizig‘ini yoradi.', 'Himoya oralig‘iga yoruvchi pas berilganda.', 'Yorib o‘tuvchi pas tugmasini bosing yoki ikki marta bosing.'],
+        'Whipped Cross': ['O‘yinchi jarima maydoniga tez va burama uzatmalar bera oladi.', ['Oshirma uzatmalar aniqroq va buramaliroq bo‘ladi; burchak zarbasidagi xato kamayadi.', 'Oshirma va yerlatma uzatmalar tezlashib, aniqligi hamda buramasi yanada oshadi; burchak zarbasidagi xato ham kamayadi.', 'Barcha uzatmalar sezilarli tez, aniq va buramali bo‘ladi; burchak zarbasi aniqligi oshib, xatolik kamayadi.'], 'Qanotdan erta uzatilgan burama to‘p hujumchining boshiga yetib borib, darvozabonni chetda qoldirishi mumkin.', 'Burama uzatma jarima maydoniga yetkazilganda.', 'Qanotdan uzatishda pas tugmasini yuqoriga yoki o‘ngga suring.'],
+        'Incisive Through Pass': ['O‘yinchi sherigi yugurib borishi uchun himoya chizig‘ini yoruvchi pas beradi.', ['Yerlatib yoruvchi paslar aniqroq va tezroq bo‘ladi.', 'Yerlatib va yengil ko‘tarib berilgan yoruvchi paslar yanada aniq va tez bo‘ladi; qabul qiluvchining xatosi kamayadi.', 'Yerlatib va yengil ko‘tarib berilgan yoruvchi paslar sezilarli aniq va tez bo‘ladi, foydalanuvchi boshqaruviga ta’siri ortadi va qabul xatosi kamayadi.'], 'To‘pni markaziy himoyachilar orasidan yugurayotgan sherigingizga yo‘naltiring. Aniq o‘lchangan pas zich himoya chizig‘ini yoradi.', 'Himoya oralig‘iga yoruvchi pas berilganda.', 'Yorib o‘tuvchi pas tugmasini bosing yoki ikki marta bosing.'],
         'Driven Lob Through': ['O‘yinchi sheriklariga aniq baland yorib o‘tuvchi pas bera oladi.', ['Baland yoruvchi paslar aniqroq va biroz tezroq bo‘ladi.', 'Baland yoruvchi paslar yanada aniq va tez bo‘ladi; qabul xatosi kamayadi.', 'Baland yoruvchi paslar juda aniq va tez bo‘ladi; qabul xatosi kamayadi.'], 'Zich himoya ustidan to‘pni bo‘sh hududga oshiring. Bu yerlatib pas yo‘li yopilganda qo‘l keladi.', 'To‘p himoya chizig‘i ustidan oshirilganda.', 'Yorib o‘tuvchi pas tugmasini yuqoriga torting.', 'Chuqurdan qarshi hujum', 'Past joylashgan himoya ustidan tez o‘tishga yordam beradi. Markazdan yugurayotgan qanot o‘yinchilariga pas beradigan CAM yoki CM uchun mos.'],
-        'Anticipate': ['O‘yinchi tik turib to‘p olib qo‘yishda mahoratli va muvaffaqiyatli.', ['To‘p olish masofasi va tezligi oshadi, to‘p oyoq ostida qoladi.', 'To‘p olish masofasi va tezligi ancha oshib, to‘p himoyachi oyoqlarida qoladi.', 'Raqibni gandiraklatish yoki yiqitish ehtimoli ham oshadi.'], 'Tik turib to‘p olish masofasini kengaytirib, nazoratni saqlaydi. To‘p hujumchiga qaytmay, himoyachi oyog‘ida qoladi.', 'Raqibdan tik turib to‘p olib qo‘yilganda.', 'Raqib yaqinida to‘p olish yoki jockey tugmasini bosing.'],
-        'Guardian': ['O‘yinchi kuchli to‘qnashuvda to‘p olib qo‘yishda mahoratli.', ['Kuchli to‘qnashuv masofasi va tezligi oshib, to‘p oyoq ostida qoladi.', 'Kuchli to‘qnashuv ancha yaxshilanib, to‘p himoyachi oyoqlarida qoladi.', 'Raqibni gandiraklatish yoki yiqitish ehtimoli oshadi.'], 'Yelka bilan kurash va qo‘lda boshqariladigan to‘qnashuvlarda raqibni siqib chiqaradi. Kuchli hujumchini ushlab turishda foydali.', 'Raqibga qarshi kuchli to‘qnashuv bajarilganda.', 'To‘p olish tugmasini chapga suring yoki raqib yonida jockey bosing.', 'Faol himoyachi', 'Uch yoki besh himoyachili sxemada oldinga chiqib to‘p oladigan himoyachi uchun mos. Orqa chiziqdagi sherigi sug‘urtalaydi.'],
+        'Anticipate': ['O‘yinchi tik turib to‘p olib qo‘yishda mahoratli va muvaffaqiyatli.', ['To‘p olish masofasi va tezligi oshadi, to‘p oyoq ostida qoladi.', 'To‘p olish masofasi va tezligi ancha oshib, to‘p himoyachi oyoqlarida qoladi.', 'Raqibni gandiraklatish yoki yiqitish ehtimoli ham oshadi.'], 'Tik turib to‘p olish masofasini kengaytirib, nazoratni saqlaydi. To‘p hujumchiga qaytmay, himoyachi oyog‘ida qoladi.', 'Raqibdan tik turib to‘p olib qo‘yilganda.', 'Raqib yaqinida to‘p olish yoki yaqin ta’qib (jockey) tugmasini bosing.'],
+        'Guardian': ['O‘yinchi kuchli to‘qnashuvda to‘p olib qo‘yishda mahoratli.', ['Kuchli to‘qnashuv masofasi va tezligi oshib, to‘p oyoq ostida qoladi.', 'Kuchli to‘qnashuv ancha yaxshilanib, to‘p himoyachi oyoqlarida qoladi.', 'Raqibni gandiraklatish yoki yiqitish ehtimoli ham oshadi.'], 'Yelka bilan kurash va qo‘lda boshqariladigan to‘qnashuvlarda raqibni siqib chiqaradi. Kuchli hujumchini ushlab turishda foydali.', 'Raqibga qarshi kuchli to‘qnashuv bajarilganda.', 'To‘p olish tugmasini chapga suring yoki raqib yonida yaqin ta’qib (jockey) tugmasini bosing.', 'Faol himoyachi', 'Uch yoki besh himoyachili sxemada oldinga chiqib to‘p oladigan himoyachi uchun mos. Orqa chiziqdagi sherigi sug‘urtalaydi.'],
         'Slide Tackle': ['O‘yinchi sirpanib to‘p olib qo‘yishni tez-tez va mohirona bajaradi.', ['Sirpanma to‘p olish maydoni, bajarilish va tiklanish tezligi yaxshilanadi.', 'Sirpanma to‘p olish kengayib, bajarilish va tiklanish tezlashadi; to‘p nazorati ham yaxshilanadi.', 'Sirpanma to‘p olish ancha kengayib, bajarilish va tiklanish tezlashadi; nazorat yaxshilanadi.'], 'Sirpanma to‘p olish ko‘proq masofani qoplaydi va himoyachining tezroq o‘rniga qaytishiga yordam beradi.', 'Pasni to‘sish yoki raqibdan to‘p olish uchun sirpanma harakat bajarilganda.', 'Raqib yaqinida sirpanib to‘p olish tugmasini bosing.', 'Tez tiklanadigan himoya', 'Yuqori himoya chizig‘i va qanot himoyachilariga foydali. Tezkor qanot hujumchilarini quvishda tez o‘rniga qaytadi.'],
         'Accelerator': ['O‘yinchi to‘psiz tezlanayotganda qisqa tezlik portlashiga ega bo‘ladi.', ['To‘psiz yugurganda tezlanish oshadi.', 'To‘psiz yugurganda tezlanish yanada oshadi.', 'To‘psiz yugurganda juda tezlanadi.'], 'Qanot o‘yinchilariga himoyaga qaytishda yoki to‘psiz oldinga yugurishda darhol tezlik beradi.', 'To‘psiz yugurish paytida sprint qilinganda.', 'To‘psiz yugurayotganda yoki ortga qaytayotganda sprintni bosib turing.'],
         'Relentless': ['O‘yinchining chidamliligi yuqori; u tez charchamay ko‘p yugura oladi.', ['O‘yin davomida chidamlilik kamayishi sekinlashadi.', 'Chidamlilik kamroq sarflanadi va tanaffusda tezroq tiklanadi.', 'Chidamlilik sarfi ancha kamayib, tanaffusdagi tiklanish sezilarli oshadi.'], 'Butun o‘yin davomida chidamlilikni tejaydi. Yarim himoyachilar yuqori jadallikdagi pressingni so‘nggi daqiqalargacha saqlaydi.', 'Ikkinchi bo‘lim yoki qo‘shimcha vaqt boshlanishidan oldin.', 'Avtomatik ishlaydi; o‘yin va tanaffusda faollashadi.'],
@@ -220,36 +242,65 @@
         return fallback;
     }
 
+    function translatePositionList(value) {
+        return String(value)
+            .split(',')
+            .map(part => {
+                const pos = part.trim();
+                return uiTranslations[pos] || pos;
+            })
+            .join(', ');
+    }
+
     function translate(text) {
         const input = String(text || '');
         const trimmed = input.trim();
         if (uiTranslations[trimmed]) return input.replace(trimmed, uiTranslations[trimmed]);
         if (categoryTranslations[trimmed]) return input.replace(trimmed, categoryTranslations[trimmed]);
+        if (trimmed.includes(',') && /(Penalty Taker|Free Kick Taker|Corner Taker)/.test(trimmed)) {
+            return input.replace(trimmed, translatePositionList(trimmed));
+        }
 
-        let match = trimmed.match(/^Showing all (\d+) playstyles(?: in full detail)?$/i);
-        if (match) return input.replace(trimmed, 'Barcha ' + match[1] + ' ta PlayStyle ko‘rsatilmoqda');
+        let match = trimmed.match(/^Showing all (\d+) playstyles in full detail$/i);
+        if (match) return input.replace(trimmed, uz('Barcha ') + match[1] + uz(' ta PlayStyle batafsil ko‘rsatilmoqda'));
+        match = trimmed.match(/^Showing all (\d+) playstyles$/i);
+        if (match) return input.replace(trimmed, uz('Barcha ') + match[1] + uz(' ta PlayStyle ko‘rsatilmoqda'));
         match = trimmed.match(/^Showing (\d+) of (\d+) playstyles$/i);
-        if (match) return input.replace(trimmed, match[2] + ' tadan ' + match[1] + ' ta PlayStyle ko‘rsatilmoqda');
+        if (match) return input.replace(trimmed, match[2] + uz(' tadan ') + match[1] + uz(' ta PlayStyle ko‘rsatilmoqda'));
         match = trimmed.match(/^Search: (.+)$/i);
-        if (match) return input.replace(trimmed, 'Qidiruv: ' + match[1]);
+        if (match) return input.replace(trimmed, uz('Qidiruv: ') + match[1]);
         match = trimmed.match(/^Remove (.+) filter$/i);
-        if (match) return input.replace(trimmed, match[1] + ' filtrini olib tashlash');
+        if (match) return input.replace(trimmed, translate(match[1]) + uz(' filtrini olib tashlash'));
         match = trimmed.match(/^Other (FINISHING|BALL CONTROL|PASSING|DEFENDING|PHYSICAL|GOALKEEPER) PlayStyles$/i);
-        if (match) return input.replace(trimmed, 'Boshqa ' + categoryTranslations[match[1]] + ' PlayStyle’lari');
+        if (match) return input.replace(trimmed, uz('Boshqa ') + categoryTranslations[match[1].toUpperCase()] + uz(' PlayStyle’lari'));
         match = trimmed.match(/^Best positions: (.+)$/i);
-        if (match) return input.replace(trimmed, 'Eng mos pozitsiyalar: ' + match[1]);
+        if (match) return input.replace(trimmed, uz('Eng mos pozitsiyalar: ') + translatePositionList(match[1]));
         match = trimmed.match(/^([SABCDE])-Tier PlayStyle$/i);
-        if (match) return input.replace(trimmed, match[1] + '-daraja PlayStyle');
+        if (match) return input.replace(trimmed, match[1].toUpperCase() + uz('-daraja PlayStyle'));
         match = trimmed.match(/^([A-Z /]+) \(([^)]+)\):$/);
         if (match && uiTranslations[match[2]]) return input.replace(trimmed, match[1] + ' (' + uiTranslations[match[2]] + '):');
         match = trimmed.match(/^(Previous|Next): (.+)$/i);
-        if (match) return input.replace(trimmed, (match[1].toLowerCase() === 'previous' ? 'Oldingi' : 'Keyingi') + ': ' + match[2]);
+        if (match) return input.replace(trimmed, uz(match[1].toLowerCase() === 'previous' ? 'Oldingi' : 'Keyingi') + ': ' + match[2]);
         match = trimmed.match(/^Change (.+)$/i);
-        if (match) return input.replace(trimmed, 'O‘zgartirish: ' + match[1]);
+        if (match) return input.replace(trimmed, uz('O‘zgartirish: ') + match[1]);
         match = trimmed.match(/^Replace (.+)$/i);
-        if (match) return input.replace(trimmed, match[1] + ' bilan almashtirish');
+        if (match) return input.replace(trimmed, match[1] + uz(' o‘rniga tanlash'));
         match = trimmed.match(/^Open (.+) guide$/i);
-        if (match) return input.replace(trimmed, match[1] + ' qo‘llanmasini ochish');
+        if (match) return input.replace(trimmed, match[1] + uz(' qo‘llanmasini ochish'));
+        match = trimmed.match(/^(.+) — FC Mobile PlayStyles Guide$/i);
+        if (match) return input.replace(trimmed, match[1] + uz(' — FC Mobile PlayStyle qo‘llanmasi'));
+        match = trimmed.match(/^View (.+) detailed perk breakdown$/i);
+        if (match) return input.replace(trimmed, match[1] + uz(' bonuslarining batafsil tahlilini ko‘rish'));
+        match = trimmed.match(/^View (.+) details on playstyles page$/i);
+        if (match) return input.replace(trimmed, match[1] + uz(' tafsilotlarini ko‘rish'));
+        match = trimmed.match(/^View (.+) details$/i);
+        if (match) return input.replace(trimmed, match[1] + uz(' tafsilotlarini ko‘rish'));
+        match = trimmed.match(/^(.+) in-game gesture$/i);
+        if (match) return input.replace(trimmed, match[1] + uz(' o‘yindagi boshqaruv harakati'));
+        match = trimmed.match(/^(.+) (Silver|Gold|Violet) \(Lvl ([123])\)$/i);
+        if (match && uiTranslations[match[2]]) return input.replace(trimmed, match[1] + ' ' + uiTranslations[match[2]] + ' (' + match[3] + uz('-daraja)'));
+        match = trimmed.match(/^(.+) logo$/i);
+        if (match) return input.replace(trimmed, match[1] + uz(' belgisi'));
         return input;
     }
 
@@ -265,17 +316,22 @@
         if (translated !== node.nodeValue) node.nodeValue = translated;
     }
 
+    function translateElementAttributes(element) {
+        if (!element || element.nodeType !== Node.ELEMENT_NODE) return;
+        ['aria-label', 'title', 'placeholder', 'alt'].forEach(attribute => {
+            const value = element.getAttribute(attribute);
+            if (!value) return;
+            const translated = translate(value);
+            if (translated !== value) element.setAttribute(attribute, translated);
+        });
+    }
+
     function translateAttributes(root) {
         const selector = '[aria-label], [title], [placeholder], [alt]';
         const elements = [];
         if (root.nodeType === Node.ELEMENT_NODE && root.matches(selector)) elements.push(root);
         if (root.querySelectorAll) elements.push(...root.querySelectorAll(selector));
-        elements.forEach(element => ['aria-label', 'title', 'placeholder', 'alt'].forEach(attribute => {
-            const value = element.getAttribute(attribute);
-            if (!value) return;
-            const translated = translate(value);
-            if (translated !== value) element.setAttribute(attribute, translated);
-        }));
+        elements.forEach(translateElementAttributes);
     }
 
     function translateTree(root) {
@@ -287,14 +343,27 @@
         translateAttributes(root);
     }
 
+    function localizeMechanics() {
+        document.querySelectorAll('.mech-desc').forEach(el => {
+            if (el.dataset.localized === 'uz') return;
+            if (el.textContent.trim().startsWith('Current Maximum OVR is dynamic in-game')) {
+                el.innerHTML = uz('O‘yindagi maksimal OVR o‘zgarib turadi va odatda har 2–3 tadbirda ') +
+                    '<strong>+2 ' + uz('yoki') + ' +3</strong>' +
+                    uz(' taga oshadi.');
+                el.dataset.localized = 'uz';
+            }
+        });
+    }
+
     function localizeCards(root) {
         const cards = [];
         if (root.nodeType === Node.ELEMENT_NODE && root.matches('.ps-card[data-ps-name]')) cards.push(root);
         if (root.querySelectorAll) cards.push(...root.querySelectorAll('.ps-card[data-ps-name]'));
         cards.forEach(card => {
+            if (card.dataset.localized === 'uz') return;
             const style = styleTranslations[card.getAttribute('data-ps-name')];
             if (!style) return;
-            setText(card.querySelector('.ps-desc'), style.d);
+            setText(card.querySelector('.ps-desc'), '“' + style.d + '”');
             card.querySelectorAll('.lvl-content > span').forEach((element, index) => setText(element, style.l[index]));
         });
     }
@@ -325,8 +394,12 @@
         setText(document.querySelector('.card-green .ps-perform-action'), style.g);
         document.querySelectorAll('.ps-quick-summary > div').forEach(row => {
             const label = row.querySelector('strong')?.textContent.trim().toLowerCase();
-            const textNode = Array.from(row.childNodes).find(node => node.nodeType === Node.TEXT_NODE);
-            const value = label && (label.includes('perform') || label.includes('qanday')) ? style.g : label && label.includes('faollash') ? style.a : '';
+            const textNode = Array.from(row.childNodes).find(node => node.nodeType === Node.TEXT_NODE && node.nodeValue.trim());
+            const value = label && (label.includes('perform') || label.includes('qanday'))
+                ? style.g
+                : label && (label.includes('activat') || label.includes('faolla'))
+                    ? style.a
+                    : '';
             if (textNode && value && textNode.nodeValue !== ' ' + value) textNode.nodeValue = ' ' + value;
         });
         if (style.specialTitle && !document.querySelector('.card-purple .ps-combos-list')) {
@@ -360,27 +433,58 @@
 
     window.getPlaystyleLocaleText = (name, field, fallback) => currentLanguage === 'uz' ? getStyleText(name, field, fallback) : fallback;
     window.getPlaystyleLocaleCategory = category => currentLanguage === 'uz' ? (categoryTranslations[category] || category) : category;
+    window.translatePlaystyleUi = text => currentLanguage === 'uz' ? translate(text) : text;
     window.siteLanguage = currentLanguage;
     document.documentElement.lang = currentLanguage === 'uz' ? 'uz-Latn' : 'en';
 
     document.addEventListener('DOMContentLoaded', () => {
         installSwitcher();
         if (currentLanguage !== 'uz') return;
+        document.title = translate(document.title);
         const switcherLabel = document.querySelector('.language-switcher-label');
         if (switcherLabel) switcherLabel.textContent = uiTranslations.Language;
-        translateTree(document.body);
-        localizeCards(document.body);
-        localizeDetailPage();
-        const observer = new MutationObserver(records => {
-            records.forEach(record => record.addedNodes.forEach(node => {
-                if (node.nodeType === Node.TEXT_NODE) translateNode(node);
-                else if (node.nodeType === Node.ELEMENT_NODE) translateTree(node);
-            }));
+        let translating = false;
+        const runTranslation = fn => {
+            if (translating) return;
+            translating = true;
+            try { fn(); }
+            finally { translating = false; }
+        };
+        runTranslation(() => {
+            translateTree(document.body);
+            localizeMechanics();
             localizeCards(document.body);
             localizeDetailPage();
             localizeComparisonCards(document.body);
         });
-        observer.observe(document.body, { childList: true, characterData: true, subtree: true });
+        const observer = new MutationObserver(records => {
+            if (translating) return;
+            runTranslation(() => {
+                records.forEach(record => {
+                    if (record.type === 'childList') {
+                        record.addedNodes.forEach(node => {
+                            if (node.nodeType === Node.TEXT_NODE) translateNode(node);
+                            else if (node.nodeType === Node.ELEMENT_NODE) translateTree(node);
+                        });
+                    } else if (record.type === 'characterData') {
+                        translateNode(record.target);
+                    } else if (record.type === 'attributes') {
+                        translateElementAttributes(record.target);
+                    }
+                });
+                localizeMechanics();
+                localizeCards(document.body);
+                localizeDetailPage();
+                localizeComparisonCards(document.body);
+            });
+        });
+        observer.observe(document.body, {
+            childList: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ['aria-label', 'title', 'placeholder', 'alt'],
+            subtree: true
+        });
     }, { once: true });
 
     document.addEventListener('click', event => {
