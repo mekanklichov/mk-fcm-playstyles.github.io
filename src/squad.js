@@ -4,7 +4,8 @@
 (function () {
     'use strict';
 
-    const STORAGE_KEY = 'fcm-squad-builder-v1';
+    const STORAGE_KEY = 'fcm-squad-builder-v2';
+    const LEGACY_STORAGE_KEY = 'fcm-squad-builder-v1';
     const MAX_PER_SLOT = 3;
     const TIER_ORDER = { S: 0, A: 1, B: 2, C: 3, D: 4, SPECIAL: 5 };
     const LEVEL_LABELS = { 1: 'Silver', 2: 'Gold', 3: 'Violet' };
@@ -24,6 +25,21 @@
         RWB: { label: 'Right Wing-Back', group: 'def', recKey: 'RB' },
         CB:  { label: 'Center-Back', group: 'def', recKey: 'CB' },
         GK:  { label: 'Goalkeeper', group: 'gk', recKey: 'GK' }
+    };
+
+    const FORMATION_INFO = {
+        '4-3-3 Attack': 'Attacking • CAM + Wingers',
+        '4-3-3 Holding': 'Balanced • CDM Anchor',
+        '4-3-3 Flat': 'Control • 3 Central Mids',
+        '4-2-4': 'All-Out Attack • 4 Forwards',
+        '4-1-2-1-2 Narrow': 'Diamond • Dual Strikers',
+        '4-1-2-1-2 Wide': 'Wide Diamond • LM & RM',
+        '4-2-3-1 Narrow': 'Playmaker • Triple CAM',
+        '4-2-3-1 Wide': 'Balanced • Double Pivot',
+        '4-4-2 Flat': 'Classic • Two Banks of Four',
+        '3-5-2': 'Midfield Overload • 3 CBs',
+        '3-4-3 Diamond': 'High Press • Wingers + Diamond',
+        '5-2-2-1': 'Counter • Wing-Backs'
     };
 
     const RECOMMENDED_COMBOS = {
@@ -46,22 +62,22 @@
     const SHORT_NAMES = {
         'Finesse Expert': 'Finesse',
         'Clinical Finisher': 'Clinical',
-        'Power Shot': 'Power Shot',
+        'Power Shot': 'Power',
         'Penalty Expert': 'Penalty',
-        'Chip Shot': 'Chip Shot',
+        'Chip Shot': 'Chip',
         'Dead Ball': 'Dead Ball',
         'Trickster': 'Trickster',
         'Rapid': 'Rapid',
         'Tiki Taka': 'Tiki Taka',
-        'Bullet Pass': 'Bullet Pass',
+        'Bullet Pass': 'Bullet',
         'Whipped Cross': 'Whipped',
         'Incisive Through Pass': 'Incisive',
         'Driven Lob Through': 'Lob Thru',
-        'Anticipate': 'Anticipate',
+        'Anticipate': 'Anticip.',
         'Guardian': 'Guardian',
         'Slide Tackle': 'Slide',
         'Accelerator': 'Accel',
-        'Relentless': 'Relentless',
+        'Relentless': 'Stamina',
         'Bruiser': 'Bruiser',
         'Precision Header': 'Header',
         'Deflector': 'Deflector',
@@ -245,16 +261,21 @@
         return { list, bySlug, byName };
     }
 
-    function createRecommendedSlots(formationName, byName, defaultLevel) {
-        const def = FORMATIONS[formationName];
-        return def.map(slot => {
-            const recNames = RECOMMENDED_COMBOS[slot.pos] || [];
-            return recNames
-                .slice(0, MAX_PER_SLOT)
-                .map(name => byName.get(normalizeText(name)))
-                .filter(Boolean)
-                .map(ps => ({ slug: getPlaystyleSlug(ps.name), level: defaultLevel }));
-        });
+    // Priority-mixed levels: 1st = Violet (3), 2nd = Gold (2), 3rd = Silver (1)
+    function getRecommendedEntries(pos, byName) {
+        const recNames = RECOMMENDED_COMBOS[pos] || [];
+        return recNames
+            .slice(0, MAX_PER_SLOT)
+            .map(name => byName.get(normalizeText(name)))
+            .filter(Boolean)
+            .map((ps, idx) => ({
+                slug: getPlaystyleSlug(ps.name),
+                level: idx === 0 ? 3 : (idx === 1 ? 2 : 1)
+            }));
+    }
+
+    function createRecommendedSlots(formationName, byName) {
+        return FORMATIONS[formationName].map(slot => getRecommendedEntries(slot.pos, byName));
     }
 
     function loadState(bySlug, byName) {
@@ -262,16 +283,14 @@
         const defaults = {
             formation: fallbackFormation,
             teamName: '',
-            defaultLevel: 2,
             showNames: true,
-            slots: createRecommendedSlots(fallbackFormation, byName, 2)
+            slots: createRecommendedSlots(fallbackFormation, byName)
         };
         try {
-            const raw = window.localStorage.getItem(STORAGE_KEY);
+            const raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_STORAGE_KEY);
             if (!raw) return defaults;
             const parsed = JSON.parse(raw);
             const formation = FORMATIONS[parsed.formation] ? parsed.formation : fallbackFormation;
-            const defaultLevel = [1, 2, 3].includes(Number(parsed.defaultLevel)) ? Number(parsed.defaultLevel) : 2;
             const showNames = typeof parsed.showNames === 'boolean' ? parsed.showNames : true;
             const teamName = typeof parsed.teamName === 'string' ? parsed.teamName.slice(0, 36) : '';
             const rawSlots = Array.isArray(parsed.slots) ? parsed.slots : [];
@@ -282,7 +301,8 @@
                 for (const entry of items) {
                     if (cleaned.length >= MAX_PER_SLOT) break;
                     const slug = typeof entry === 'string' ? entry : (entry && entry.slug);
-                    const lvl = (entry && [1, 2, 3].includes(Number(entry.level))) ? Number(entry.level) : defaultLevel;
+                    const rawLvl = entry && Number(entry.level);
+                    const lvl = [1, 2, 3].includes(rawLvl) ? rawLvl : (cleaned.length === 0 ? 3 : (cleaned.length === 1 ? 2 : 1));
                     if (slug && bySlug.has(slug) && !seen.has(slug)) {
                         seen.add(slug);
                         cleaned.push({ slug, level: lvl });
@@ -290,7 +310,7 @@
                 }
                 return cleaned;
             });
-            return { formation, teamName, defaultLevel, showNames, slots };
+            return { formation, teamName, showNames, slots };
         } catch (e) {
             return defaults;
         }
@@ -328,17 +348,16 @@
     }
 
     function computeRowDensity(formationSlots) {
-        const counts = formationSlots.map(() => 1);
-        for (let i = 0; i < formationSlots.length; i++) {
-            let nearby = 0;
-            for (let j = 0; j < formationSlots.length; j++) {
-                if (Math.abs(formationSlots[i].y - formationSlots[j].y) <= 13) {
-                    nearby++;
-                }
-            }
-            counts[i] = nearby;
-        }
-        return counts;
+        return formationSlots.map(slot =>
+            formationSlots.filter(other => Math.abs(slot.y - other.y) <= 13).length
+        );
+    }
+
+    function renderMiniPitchHtml(slots) {
+        const dots = slots.map(s =>
+            `<i class="dot-${getRoleGroup(s.pos)}" style="left:${s.x}%;top:${s.y}%;"></i>`
+        ).join('');
+        return `<span class="formation-mini-pitch" aria-hidden="true">${dots}</span>`;
     }
 
     function initNavigationChrome() {
@@ -395,9 +414,15 @@
         let editingSlot = -1;
         let pickerCategory = 'ALL';
 
-        const formationSelect = document.getElementById('formationSelect');
+        // Toolbar elements
         const squadNameInput = document.getElementById('squadNameInput');
-        const levelSwitch = document.querySelector('.squad-level-switch');
+        const formationDropdown = document.getElementById('formationDropdown');
+        const formationTrigger = document.getElementById('formationTrigger');
+        const formationTriggerMini = document.getElementById('formationTriggerMini');
+        const formationTriggerName = document.getElementById('formationTriggerName');
+        const formationTriggerSub = document.getElementById('formationTriggerSub');
+        const formationMenu = document.getElementById('formationMenu');
+
         const autoFillBtn = document.getElementById('autoFillMetaBtn');
         const clearSquadBtn = document.getElementById('clearSquadBtn');
         const toggleNamesBtn = document.getElementById('toggleNamesBtn');
@@ -405,15 +430,19 @@
         const downloadBtnText = document.getElementById('downloadBtnText');
         const exportStatus = document.getElementById('exportStatus');
 
+        // Pitch & summary elements
         const pitchEl = document.getElementById('squadPitch');
         const pitchTeamTitle = document.getElementById('pitchTeamTitle');
         const pitchFormationBadge = document.getElementById('pitchFormationBadge');
         const pitchFilledNum = document.getElementById('pitchFilledNum');
+        const pitchLevelMix = document.getElementById('pitchLevelMix');
 
         const summaryPositions = document.getElementById('summaryPositions');
         const summaryTotal = document.getElementById('summaryTotal');
+        const summaryLevelPills = document.getElementById('summaryLevelPills');
         const summaryTierPills = document.getElementById('summaryTierPills');
 
+        // Picker elements
         const picker = document.getElementById('squadPicker');
         const pickerTitle = document.getElementById('squadPickerTitle');
         const pickerCount = document.getElementById('squadPickerCount');
@@ -422,22 +451,36 @@
         const pickerUseRecommended = document.getElementById('pickerUseRecommended');
         const pickerClearPos = document.getElementById('pickerClearPos');
         const pickerSearch = document.getElementById('squadStyleSearch');
+        const pickerSearchClear = document.getElementById('squadSearchClear');
         const pickerCategoryTabs = document.getElementById('squadCategoryTabs');
         const pickerOptions = document.getElementById('squadPickerOptions');
         const pickerDoneBtn = document.getElementById('squadPickerDone');
 
-        // Populate formation select
-        Object.keys(FORMATIONS).forEach(name => {
-            const opt = document.createElement('option');
-            opt.value = name;
-            opt.textContent = name;
-            formationSelect.appendChild(opt);
-        });
-        formationSelect.value = state.formation;
         squadNameInput.value = state.teamName;
 
-        const checkedLevelRadio = levelSwitch.querySelector(`input[value="${state.defaultLevel}"]`);
-        if (checkedLevelRadio) checkedLevelRadio.checked = true;
+        function renderFormationControl() {
+            const slots = FORMATIONS[state.formation];
+            formationTriggerMini.innerHTML = renderMiniPitchHtml(slots);
+            formationTriggerName.textContent = state.formation;
+            formationTriggerSub.textContent = FORMATION_INFO[state.formation] || '';
+
+            const optionsHtml = Object.keys(FORMATIONS).map(name => {
+                const active = name === state.formation;
+                return `<button type="button" class="formation-option${active ? ' is-active' : ''}" role="option" aria-selected="${active}" data-formation="${escapeHtml(name)}">
+                    ${renderMiniPitchHtml(FORMATIONS[name])}
+                    <span class="formation-option-copy">
+                        <strong>${escapeHtml(name)}</strong>
+                        <small>${escapeHtml(FORMATION_INFO[name] || '')}</small>
+                    </span>
+                </button>`;
+            }).join('');
+            formationMenu.innerHTML = `<div class="formation-grid">${optionsHtml}</div>`;
+        }
+
+        function setFormationMenuOpen(open) {
+            formationMenu.hidden = !open;
+            formationTrigger.setAttribute('aria-expanded', String(open));
+        }
 
         function syncToggleNamesButton() {
             pitchEl.classList.toggle('hide-names', !state.showNames);
@@ -449,6 +492,7 @@
             let filledPositions = 0;
             let totalTraits = 0;
             const tierCounts = { S: 0, A: 0, B: 0, C: 0, D: 0 };
+            const levelCounts = { 3: 0, 2: 0, 1: 0 };
 
             state.slots.forEach(items => {
                 if (items.length > 0) filledPositions++;
@@ -459,12 +503,29 @@
                     if (Object.prototype.hasOwnProperty.call(tierCounts, ps.tier)) {
                         tierCounts[ps.tier]++;
                     }
+                    if (Object.prototype.hasOwnProperty.call(levelCounts, entry.level)) {
+                        levelCounts[entry.level]++;
+                    }
                 });
             });
 
             if (pitchFilledNum) pitchFilledNum.textContent = String(filledPositions);
             if (summaryPositions) summaryPositions.textContent = String(filledPositions);
             if (summaryTotal) summaryTotal.textContent = String(totalTraits);
+
+            if (pitchLevelMix) {
+                pitchLevelMix.innerHTML = [3, 2, 1]
+                    .filter(lvl => levelCounts[lvl] > 0)
+                    .map(lvl => `<span class="level-mix-pill mix-${lvl}" title="${LEVEL_LABELS[lvl]}"><i></i>${levelCounts[lvl]}</span>`)
+                    .join('');
+            }
+
+            if (summaryLevelPills) {
+                summaryLevelPills.innerHTML = [3, 2, 1].map(lvl => {
+                    const count = levelCounts[lvl];
+                    return `<span class="level-mix-pill mix-${lvl}${count === 0 ? ' is-zero' : ''}"><i></i>${LEVEL_LABELS[lvl]} <strong>${count}</strong></span>`;
+                }).join('');
+            }
 
             if (summaryTierPills) {
                 summaryTierPills.innerHTML = ['S', 'A', 'B', 'C', 'D'].map(tier => {
@@ -480,6 +541,7 @@
 
             pitchTeamTitle.textContent = getTeamDisplayName(state);
             pitchFormationBadge.textContent = state.formation;
+            renderFormationControl();
             syncToggleNamesButton();
 
             pitchNodesEl.innerHTML = formationSlots.map((slot, idx) => {
@@ -495,13 +557,14 @@
                     ? `${slot.pos} (${getRoleLabel(slot.pos)}): ${namesLabel}. Tap to edit.`
                     : `${slot.pos} (${getRoleLabel(slot.pos)}): empty. Tap to add PlayStyles.`;
 
+                // STRICT: 0 -> compact "+" button; 1..3 -> ONLY the chosen PlayStyles (no empty slots)
                 const bodyHtml = count === 0
                     ? `<span class="pitch-add-cta" aria-hidden="true">+</span>`
                     : `<span class="pitch-node-styles">${items.map(entry => {
                         const ps = bySlug.get(entry.slug);
                         if (!ps) return '';
                         const src = `../assets/${ps.imgBase}_${entry.level}.png`;
-                        return `<span class="pitch-style-chip">
+                        return `<span class="pitch-style-chip lvl-${entry.level}">
                             <img class="pitch-style-icon" src="${src}" alt="${escapeHtml(ps.name)}" loading="eager">
                             <span class="pitch-style-name">${escapeHtml(getShortName(ps.name))}</span>
                         </span>`;
@@ -586,9 +649,11 @@
             const slotDef = FORMATIONS[state.formation][editingSlot];
             const recSet = getRecommendedSet(slotDef.pos);
             const selectedItems = state.slots[editingSlot] || [];
-            const selectedSlugs = new Set(selectedItems.map(e => e.slug));
+            const selectedBySlug = new Map(selectedItems.map(e => [e.slug, e.level]));
             const isFull = selectedItems.length >= MAX_PER_SLOT;
             const query = normalizeText(pickerSearch.value);
+
+            pickerSearchClear.classList.toggle('is-visible', Boolean(pickerSearch.value));
 
             const filtered = allStyles.filter(ps => {
                 const isRec = recSet.has(normalizeText(ps.name));
@@ -616,26 +681,41 @@
 
             pickerOptions.innerHTML = filtered.map(ps => {
                 const slug = getPlaystyleSlug(ps.name);
-                const selectedEntry = selectedItems.find(e => e.slug === slug);
-                const isSelected = selectedSlugs.has(slug);
+                const activeLvl = selectedBySlug.get(slug) || 0;
+                const isSelected = activeLvl > 0;
                 const isRec = recSet.has(normalizeText(ps.name));
-                const iconLvl = selectedEntry ? selectedEntry.level : state.defaultLevel;
-                const disabled = !isSelected && isFull;
-                const note = isSelected ? tUi('Selected') : (isFull ? tUi('Max 3') : `${ps.tier}-Tier`);
+                const isLocked = !isSelected && isFull;
                 const recBadge = isRec ? `<span class="choice-rec">${escapeHtml(tUi('Best fit'))}</span>` : '';
 
-                return `<button type="button" data-style="${slug}" class="${isSelected ? 'is-selected' : ''}" ${disabled ? 'disabled' : ''}>
-                    <img src="../assets/${ps.imgBase}_${iconLvl}.png" alt="">
-                    <span class="squad-option-copy">
-                        <strong>${escapeHtml(ps.name)} ${recBadge}</strong>
-                        <small>${escapeHtml(ps.category)}</small>
-                    </span>
-                    <span class="choice-note">${escapeHtml(note)}</span>
-                </button>`;
+                const levelButtons = [1, 2, 3].map(lvl => {
+                    const isActive = activeLvl === lvl;
+                    const label = LEVEL_LABELS[lvl];
+                    return `<button type="button" class="level-pick-btn lvl-${lvl}${isActive ? ' is-active' : ''}" data-style="${slug}" data-level="${lvl}" aria-pressed="${isActive}" ${isLocked ? 'disabled' : ''} title="${escapeHtml(ps.name)} — ${label}">
+                        <img src="../assets/${ps.imgBase}_${lvl}.png" alt="">
+                        <span>${label}</span>
+                    </button>`;
+                }).join('');
+
+                return `<div class="squad-style-row${isSelected ? ' is-selected' : ''}${isLocked ? ' is-locked' : ''}">
+                    <div class="squad-row-info">
+                        <div class="squad-row-title-line">
+                            <strong>${escapeHtml(ps.name)}</strong>
+                            ${recBadge}
+                            <span class="badge-tier tier-${ps.tier}">${ps.tier}-TIER</span>
+                        </div>
+                        <div class="squad-row-meta">
+                            <span>${escapeHtml(ps.category)}</span>
+                        </div>
+                    </div>
+                    <div class="level-pick-group" role="group" aria-label="${escapeHtml(ps.name)} level">
+                        ${levelButtons}
+                    </div>
+                </div>`;
             }).join('');
         }
 
         function openPicker(slotIndex) {
+            setFormationMenuOpen(false);
             editingSlot = slotIndex;
             const slotDef = FORMATIONS[state.formation][slotIndex];
             pickerTitle.textContent = `${slotDef.pos} — ${getRoleLabel(slotDef.pos)}`;
@@ -660,15 +740,38 @@
             renderPickerOptions();
         }
 
-        // Event Bindings
+        // Formation custom dropdown events
+        formationTrigger.addEventListener('click', () => {
+            const isOpen = formationTrigger.getAttribute('aria-expanded') === 'true';
+            setFormationMenuOpen(!isOpen);
+        });
+
+        formationMenu.addEventListener('click', event => {
+            const opt = event.target.closest('.formation-option[data-formation]');
+            if (!opt) return;
+            switchFormation(opt.dataset.formation);
+            setFormationMenuOpen(false);
+            formationTrigger.focus();
+        });
+
+        document.addEventListener('click', event => {
+            if (!formationMenu.hidden && !formationDropdown.contains(event.target)) {
+                setFormationMenuOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !formationMenu.hidden) {
+                setFormationMenuOpen(false);
+                formationTrigger.focus();
+            }
+        });
+
+        // Pitch & toolbar events
         pitchNodesEl.addEventListener('click', event => {
             const node = event.target.closest('.pitch-node[data-slot-index]');
             if (!node) return;
             openPicker(Number(node.dataset.slotIndex));
-        });
-
-        formationSelect.addEventListener('change', event => {
-            switchFormation(event.target.value);
         });
 
         squadNameInput.addEventListener('input', event => {
@@ -677,17 +780,8 @@
             saveState(state);
         });
 
-        levelSwitch.addEventListener('change', event => {
-            const nextLevel = Number(event.target.value);
-            if (![1, 2, 3].includes(nextLevel)) return;
-            state.defaultLevel = nextLevel;
-            state.slots = state.slots.map(items => items.map(entry => ({ ...entry, level: nextLevel })));
-            saveState(state);
-            renderPitch();
-        });
-
         autoFillBtn.addEventListener('click', () => {
-            state.slots = createRecommendedSlots(state.formation, byName, state.defaultLevel);
+            state.slots = createRecommendedSlots(state.formation, byName);
             saveState(state);
             renderPitch();
         });
@@ -704,10 +798,10 @@
             saveState(state);
         });
 
+        // Picker dialog events
         closePickerBtn.addEventListener('click', () => picker.close());
         pickerDoneBtn.addEventListener('click', () => picker.close());
 
-        // Close when clicking the backdrop outside dialog card
         picker.addEventListener('click', event => {
             if (event.target === picker) picker.close();
         });
@@ -721,6 +815,12 @@
 
         pickerSearch.addEventListener('input', renderPickerOptions);
 
+        pickerSearchClear.addEventListener('click', () => {
+            pickerSearch.value = '';
+            renderPickerOptions();
+            pickerSearch.focus();
+        });
+
         pickerCategoryTabs.addEventListener('click', event => {
             const btn = event.target.closest('[data-picker-cat]');
             if (!btn) return;
@@ -733,16 +833,23 @@
             renderPickerOptions();
         });
 
+        // Direct multi-level selection: click Silver/Gold/Violet to add, switch level, or toggle off
         pickerOptions.addEventListener('click', event => {
-            const btn = event.target.closest('button[data-style]');
+            const btn = event.target.closest('button.level-pick-btn[data-style][data-level]');
             if (!btn || btn.disabled || editingSlot < 0) return;
             const slug = btn.dataset.style;
+            const lvl = Number(btn.dataset.level);
             const items = state.slots[editingSlot];
             const existingIdx = items.findIndex(e => e.slug === slug);
+
             if (existingIdx >= 0) {
-                items.splice(existingIdx, 1);
+                if (items[existingIdx].level === lvl) {
+                    items.splice(existingIdx, 1);
+                } else {
+                    items[existingIdx].level = lvl;
+                }
             } else if (items.length < MAX_PER_SLOT) {
-                items.push({ slug, level: state.defaultLevel });
+                items.push({ slug, level: lvl });
             }
             updateSlotAndRefresh();
         });
@@ -767,12 +874,7 @@
         pickerUseRecommended.addEventListener('click', () => {
             if (editingSlot < 0) return;
             const slotDef = FORMATIONS[state.formation][editingSlot];
-            const recNames = RECOMMENDED_COMBOS[slotDef.pos] || [];
-            state.slots[editingSlot] = recNames
-                .slice(0, MAX_PER_SLOT)
-                .map(name => byName.get(normalizeText(name)))
-                .filter(Boolean)
-                .map(ps => ({ slug: getPlaystyleSlug(ps.name), level: state.defaultLevel }));
+            state.slots[editingSlot] = getRecommendedEntries(slotDef.pos, byName);
             updateSlotAndRefresh();
         });
 
@@ -833,7 +935,6 @@
             };
             const pal = palettes[level] || palettes[2];
 
-            // Outer metallic shield
             pentagonPath(g, cx, cy, size * 0.92);
             const grad = g.createLinearGradient(0, cy - size * 0.45, 0, cy + size * 0.48);
             grad.addColorStop(0, pal.top);
@@ -845,14 +946,11 @@
             g.strokeStyle = pal.rim;
             g.stroke();
 
-            // Inner bevel sheen
             pentagonPath(g, cx, cy, size * 0.82);
             g.lineWidth = Math.max(1.5, size * 0.018);
             g.strokeStyle = pal.stroke;
             g.stroke();
 
-            // Composite black-line PlayStyle glyph inside the shield using multiply
-            // on this isolated offscreen canvas so it never darkens the pitch behind it.
             if (glyphImg) {
                 g.save();
                 pentagonPath(g, cx, cy, size * 0.78);
@@ -868,7 +966,7 @@
 
         async function buildExportCanvas(useEmbeddedFallback) {
             const W = 1400;
-            const H = 1820;
+            const H = 1860;
             const canvas = document.createElement('canvas');
             canvas.width = W;
             canvas.height = H;
@@ -887,7 +985,6 @@
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, W, H);
 
-            // Ambient radial glows
             const glowLeft = ctx.createRadialGradient(220, 220, 10, 220, 220, 560);
             glowLeft.addColorStop(0, isLight ? 'rgba(5, 150, 105, 0.14)' : 'rgba(0, 255, 135, 0.13)');
             glowLeft.addColorStop(1, 'transparent');
@@ -911,7 +1008,6 @@
             ctx.font = '700 72px Teko, "Arial Narrow", sans-serif';
             ctx.fillText(titleText, 58, 76, 940);
 
-            // Formation badge on right
             const badgeText = state.formation.toUpperCase();
             ctx.font = '700 38px Teko, "Arial Narrow", sans-serif';
             const badgeW = Math.max(190, ctx.measureText(badgeText).width + 54);
@@ -934,37 +1030,35 @@
             const pitchX = 56;
             const pitchY = 176;
             const pitchW = W - 112;
-            const pitchH = 1506;
+            const pitchH = 1520;
 
             ctx.save();
             roundRectPath(ctx, pitchX, pitchY, pitchW, pitchH, 34);
             ctx.clip();
 
             const turfGrad = ctx.createLinearGradient(0, pitchY, 0, pitchY + pitchH);
-            turfGrad.addColorStop(0, '#0c3b28');
-            turfGrad.addColorStop(0.5, '#0f4c32');
-            turfGrad.addColorStop(1, '#093020');
+            turfGrad.addColorStop(0, '#0a3c27');
+            turfGrad.addColorStop(0.5, '#0f5235');
+            turfGrad.addColorStop(1, '#08301f');
             ctx.fillStyle = turfGrad;
             ctx.fillRect(pitchX, pitchY, pitchW, pitchH);
 
-            // Alternating mowed grass stripes
             const stripeCount = 12;
             const stripeH = pitchH / stripeCount;
             for (let i = 0; i < stripeCount; i++) {
                 if (i % 2 === 0) {
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.038)';
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.042)';
                     ctx.fillRect(pitchX, pitchY + i * stripeH, pitchW, stripeH);
                 }
             }
 
-            // Stadium floodlight glow
-            const pitchGlow = ctx.createRadialGradient(pitchX + pitchW / 2, pitchY + pitchH * 0.46, 80, pitchX + pitchW / 2, pitchY + pitchH * 0.46, pitchW * 0.72);
-            pitchGlow.addColorStop(0, 'rgba(0, 255, 135, 0.14)');
-            pitchGlow.addColorStop(1, 'rgba(0, 0, 0, 0.25)');
+            const pitchGlow = ctx.createRadialGradient(pitchX + pitchW / 2, pitchY + pitchH * 0.45, 80, pitchX + pitchW / 2, pitchY + pitchH * 0.45, pitchW * 0.72);
+            pitchGlow.addColorStop(0, 'rgba(0, 255, 135, 0.16)');
+            pitchGlow.addColorStop(1, 'rgba(0, 0, 0, 0.28)');
             ctx.fillStyle = pitchGlow;
             ctx.fillRect(pitchX, pitchY, pitchW, pitchH);
 
-            // Vector pitch markings (same proportions as 800x1000 SVG)
+            // Vector pitch markings + goal nets
             const sx = v => pitchX + (v / 800) * pitchW;
             const sy = v => pitchY + (v / 1000) * pitchH;
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
@@ -972,12 +1066,19 @@
             ctx.lineWidth = 3.5;
 
             ctx.strokeRect(sx(26), sy(26), sx(774) - sx(26), sy(974) - sy(26));
-            // Halfway line
+            // Top & bottom goal nets
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+            ctx.fillRect(sx(348), sy(8), sx(452) - sx(348), sy(26) - sy(8));
+            ctx.strokeRect(sx(348), sy(8), sx(452) - sx(348), sy(26) - sy(8));
+            ctx.fillRect(sx(348), sy(974), sx(452) - sx(348), sy(992) - sy(974));
+            ctx.strokeRect(sx(348), sy(974), sx(452) - sx(348), sy(992) - sy(974));
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+
+            // Halfway line & center circle
             ctx.beginPath();
             ctx.moveTo(sx(26), sy(500));
             ctx.lineTo(sx(774), sy(500));
             ctx.stroke();
-            // Center circle & spot
             const centerR = (92 / 800) * pitchW;
             ctx.beginPath();
             ctx.arc(sx(400), sy(500), centerR, 0, Math.PI * 2);
@@ -985,24 +1086,16 @@
             ctx.beginPath();
             ctx.arc(sx(400), sy(500), 8, 0, Math.PI * 2);
             ctx.fill();
-            // Top penalty box & 6-yard box
+            // Penalty boxes
             ctx.strokeRect(sx(190), sy(26), sx(610) - sx(190), sy(188) - sy(26));
             ctx.strokeRect(sx(302), sy(26), sx(498) - sx(302), sy(84) - sy(26));
-            ctx.beginPath();
-            ctx.arc(sx(400), sy(134), 6, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(sx(400), sy(134), centerR * 0.96, 0.22 * Math.PI, 0.78 * Math.PI);
-            ctx.stroke();
-            // Bottom penalty box & 6-yard box
+            ctx.beginPath(); ctx.arc(sx(400), sy(134), 6, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(sx(400), sy(134), centerR * 0.96, 0.22 * Math.PI, 0.78 * Math.PI); ctx.stroke();
+
             ctx.strokeRect(sx(190), sy(812), sx(610) - sx(190), sy(974) - sy(812));
             ctx.strokeRect(sx(302), sy(916), sx(498) - sx(302), sy(974) - sy(916));
-            ctx.beginPath();
-            ctx.arc(sx(400), sy(866), 6, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(sx(400), sy(866), centerR * 0.96, 1.22 * Math.PI, 1.78 * Math.PI);
-            ctx.stroke();
+            ctx.beginPath(); ctx.arc(sx(400), sy(866), 6, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(sx(400), sy(866), centerR * 0.96, 1.22 * Math.PI, 1.78 * Math.PI); ctx.stroke();
             // Corner arcs
             const cornerR = 30;
             ctx.beginPath(); ctx.arc(sx(26), sy(26), cornerR, 0, Math.PI / 2); ctx.stroke();
@@ -1011,13 +1104,12 @@
             ctx.beginPath(); ctx.arc(sx(774), sy(974), cornerR, Math.PI, Math.PI * 1.5); ctx.stroke();
             ctx.restore();
 
-            // Outer pitch glass rim
             roundRectPath(ctx, pitchX, pitchY, pitchW, pitchH, 34);
             ctx.lineWidth = 2.5;
-            ctx.strokeStyle = isLight ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.25)';
+            ctx.strokeStyle = isLight ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.26)';
             ctx.stroke();
 
-            // Preload needed images
+            // Preload icons
             const imageCache = new Map();
             const isFileProto = location.protocol === 'file:';
             const useEmbedded = useEmbeddedFallback || isFileProto;
@@ -1044,10 +1136,15 @@
             const formationSlots = FORMATIONS[state.formation];
             const densities = computeRowDensity(formationSlots);
             const roleColors = {
-                att: '#00e5ff',
+                att: '#38e8ff',
                 mid: '#00ff87',
-                def: '#f5b82e',
+                def: '#fbbf24',
                 gk:  '#c084fc'
+            };
+            const lvlTints = {
+                1: { bg: 'rgba(226, 232, 240, 0.16)', border: 'rgba(203, 213, 225, 0.45)' },
+                2: { bg: 'rgba(251, 191, 36, 0.18)', border: 'rgba(251, 191, 36, 0.5)' },
+                3: { bg: 'rgba(192, 132, 252, 0.2)', border: 'rgba(192, 132, 252, 0.52)' }
             };
 
             formationSlots.forEach((slot, idx) => {
@@ -1060,14 +1157,13 @@
                 const roleColor = roleColors[getRoleGroup(slot.pos)] || '#00ff87';
 
                 if (count === 0) {
-                    // Compact position pill only — zero empty slots
                     const nw = 90;
                     const nh = 48;
                     roundRectPath(ctx, px - nw / 2, py - nh / 2, nw, nh, 16);
                     ctx.fillStyle = 'rgba(8, 17, 26, 0.72)';
                     ctx.fill();
                     ctx.lineWidth = 1.5;
-                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
                     ctx.stroke();
 
                     ctx.fillStyle = roleColor;
@@ -1078,39 +1174,38 @@
                     return;
                 }
 
-                // Dynamic card width fitted strictly to count (1, 2, or 3)
-                const iconSize = count === 1 ? 66 : (count === 2 ? 58 : (ultraDense ? 46 : (dense ? 50 : 54)));
-                const itemSlotW = count === 1 ? 94 : (count === 2 ? 84 : (ultraDense ? 68 : (dense ? 74 : 80)));
+                const iconSize = count === 1 ? 66 : (count === 2 ? 58 : (ultraDense ? 44 : (dense ? 48 : 54)));
+                const medW = count === 1 ? 94 : (count === 2 ? 84 : (ultraDense ? 64 : (dense ? 70 : 78)));
+                const gap = ultraDense ? 6 : 8;
                 const padX = ultraDense ? 10 : 14;
-                const cardW = itemSlotW * count + padX * 2;
+                const cardW = medW * count + gap * (count - 1) + padX * 2;
                 const showNameLabels = state.showNames;
-                const cardH = showNameLabels ? (iconSize + 76) : (iconSize + 54);
+                const medH = showNameLabels ? (iconSize + 36) : (iconSize + 16);
+                const cardH = medH + 40;
                 const cardX = Math.max(pitchX + 14, Math.min(pitchX + pitchW - 14 - cardW, px - cardW / 2));
                 const cardY = py - cardH / 2;
 
-                // Soft shadow
                 ctx.save();
-                ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
-                ctx.shadowBlur = 22;
-                ctx.shadowOffsetY = 8;
-                roundRectPath(ctx, cardX, cardY, cardW, cardH, 20);
-                ctx.fillStyle = 'rgba(7, 18, 28, 0.78)';
+                ctx.shadowColor = 'rgba(0, 0, 0, 0.48)';
+                ctx.shadowBlur = 24;
+                ctx.shadowOffsetY = 9;
+                roundRectPath(ctx, cardX, cardY, cardW, cardH, 22);
+                ctx.fillStyle = 'rgba(7, 18, 28, 0.84)';
                 ctx.fill();
                 ctx.restore();
 
-                // Glass rim border
-                roundRectPath(ctx, cardX, cardY, cardW, cardH, 20);
+                roundRectPath(ctx, cardX, cardY, cardW, cardH, 22);
                 ctx.lineWidth = 1.6;
                 ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
                 ctx.stroke();
 
-                // Position badge overlapping top edge
+                // Position badge
                 const posW = Math.max(54, slot.pos.length * 14 + 24);
                 const posH = 28;
                 const posX = cardX + cardW / 2 - posW / 2;
                 const posY = cardY - posH / 2;
                 roundRectPath(ctx, posX, posY, posW, posH, 14);
-                ctx.fillStyle = '#09151e';
+                ctx.fillStyle = '#07131d';
                 ctx.fill();
                 ctx.lineWidth = 1.8;
                 ctx.strokeStyle = roleColor;
@@ -1122,69 +1217,102 @@
                 ctx.textBaseline = 'middle';
                 ctx.fillText(slot.pos, posX + posW / 2, posY + posH / 2 + 1);
 
-                // Draw ONLY chosen PlayStyles centered inside card
-                const iconTopY = cardY + 24;
+                // Level-tinted medallions containing ONLY chosen PlayStyles
+                const medY = cardY + 24;
                 items.forEach((entry, i) => {
                     const ps = bySlug.get(entry.slug);
                     if (!ps) return;
-                    const cx = cardX + padX + itemSlotW * i + itemSlotW / 2;
+                    const mx = cardX + padX + i * (medW + gap);
+                    const cx = mx + medW / 2;
+                    const tint = lvlTints[entry.level] || lvlTints[2];
+
+                    roundRectPath(ctx, mx, medY, medW, medH, 14);
+                    ctx.fillStyle = tint.bg;
+                    ctx.fill();
+                    ctx.lineWidth = 1.3;
+                    ctx.strokeStyle = tint.border;
+                    ctx.stroke();
+
+                    const iconTopY = medY + 8;
                     if (useEmbedded) {
                         const glyph = imageCache.get(ps.imgBase);
                         const badge = createMetallicBadgeCanvas(glyph, entry.level, 128);
                         ctx.drawImage(badge, cx - iconSize / 2, iconTopY, iconSize, iconSize);
                     } else {
                         const img = imageCache.get(`${ps.imgBase}_${entry.level}`);
-                        if (img) {
-                            ctx.drawImage(img, cx - iconSize / 2, iconTopY, iconSize, iconSize);
-                        }
+                        if (img) ctx.drawImage(img, cx - iconSize / 2, iconTopY, iconSize, iconSize);
                     }
 
                     if (showNameLabels) {
                         ctx.fillStyle = '#f8fafc';
-                        ctx.font = `700 ${ultraDense ? 12 : 13}px Inter, system-ui, sans-serif`;
+                        ctx.font = `700 ${ultraDense ? 11 : 12}px Inter, system-ui, sans-serif`;
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'top';
-                        ctx.fillText(getShortName(ps.name), cx, iconTopY + iconSize + 7, itemSlotW - 4);
+                        ctx.fillText(getShortName(ps.name), cx, iconTopY + iconSize + 6, medW - 6);
                     }
                 });
             });
 
-            // 5. Footer bar
-            const footerY = 1742;
+            // 5. Footer bar: Filled + Level Mix + Tier Breakdown
+            const footerY = 1768;
             const tierCounts = { S: 0, A: 0, B: 0, C: 0, D: 0 };
+            const levelCounts = { 3: 0, 2: 0, 1: 0 };
             let filled = 0;
             state.slots.forEach(items => {
                 if (items.length > 0) filled++;
                 items.forEach(entry => {
                     const ps = bySlug.get(entry.slug);
-                    if (ps && Object.prototype.hasOwnProperty.call(tierCounts, ps.tier)) {
-                        tierCounts[ps.tier]++;
-                    }
+                    if (ps && Object.prototype.hasOwnProperty.call(tierCounts, ps.tier)) tierCounts[ps.tier]++;
+                    if (Object.prototype.hasOwnProperty.call(levelCounts, entry.level)) levelCounts[entry.level]++;
                 });
             });
 
             ctx.textAlign = 'left';
             ctx.textBaseline = 'middle';
             ctx.fillStyle = isLight ? '#334155' : '#cbd5e1';
-            ctx.font = '700 22px Inter, system-ui, sans-serif';
-            const filledLabel = `${filled}/11 POSITIONS`;
-            ctx.fillText(filledLabel, 60, footerY);
+            ctx.font = '800 22px Inter, system-ui, sans-serif';
+            ctx.fillText(`${filled}/11 XI`, 60, footerY);
 
-            let pillCursorX = 278;
+            let cursorX = 180;
+            const lvlDotColors = { 3: '#c084fc', 2: '#fbbf24', 1: '#cbd5e1' };
+            [3, 2, 1].forEach(lvl => {
+                if (levelCounts[lvl] === 0) return;
+                const txt = `${LEVEL_LABELS[lvl]} ${levelCounts[lvl]}`;
+                ctx.font = '700 17px Inter, system-ui, sans-serif';
+                const pw = ctx.measureText(txt).width + 44;
+                roundRectPath(ctx, cursorX, footerY - 17, pw, 34, 17);
+                ctx.fillStyle = isLight ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.08)';
+                ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = lvlDotColors[lvl];
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(cursorX + 18, footerY, 6, 0, Math.PI * 2);
+                ctx.fillStyle = lvlDotColors[lvl];
+                ctx.fill();
+
+                ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
+                ctx.textAlign = 'left';
+                ctx.fillText(txt, cursorX + 31, footerY + 1);
+                cursorX += pw + 10;
+            });
+
+            cursorX += 14;
             const tierBg = { S: '#18181b', A: '#f59e0b', B: '#64748b', C: '#c2410c', D: '#991b1b' };
             const tierFg = { S: '#ffffff', A: '#0b0f19', B: '#ffffff', C: '#ffffff', D: '#ffffff' };
             ['S', 'A', 'B', 'C', 'D'].forEach(tier => {
                 if (tierCounts[tier] === 0) return;
                 const txt = `${tier}: ${tierCounts[tier]}`;
-                ctx.font = '800 18px Inter, system-ui, sans-serif';
+                ctx.font = '800 17px Inter, system-ui, sans-serif';
                 const pw = ctx.measureText(txt).width + 26;
-                roundRectPath(ctx, pillCursorX, footerY - 17, pw, 34, 17);
+                roundRectPath(ctx, cursorX, footerY - 17, pw, 34, 17);
                 ctx.fillStyle = tierBg[tier];
                 ctx.fill();
                 ctx.fillStyle = tierFg[tier];
                 ctx.textAlign = 'center';
-                ctx.fillText(txt, pillCursorX + pw / 2, footerY + 1);
-                pillCursorX += pw + 12;
+                ctx.fillText(txt, cursorX + pw / 2, footerY + 1);
+                cursorX += pw + 10;
             });
 
             ctx.textAlign = 'right';
@@ -1229,8 +1357,6 @@
                 const filename = `${slugName}-${formSlug}.png`;
 
                 let canvas = await buildExportCanvas(false);
-                let exported = false;
-
                 try {
                     if (canvas.toBlob) {
                         await new Promise((resolve, reject) => {
@@ -1249,23 +1375,17 @@
                     } else {
                         triggerDataUrlDownload(canvas.toDataURL('image/png'), filename);
                     }
-                    exported = true;
                 } catch (taintErr) {
-                    // Fallback to embedded icon composite if canvas got tainted.
                     canvas = await buildExportCanvas(true);
                     triggerDataUrlDownload(canvas.toDataURL('image/png'), filename);
-                    exported = true;
                 }
 
-                if (exported) {
-                    downloadBtnText.textContent = tUi('Downloaded!');
-                    if (exportStatus) exportStatus.textContent = tUi('Downloaded!');
-                    setTimeout(() => {
-                        downloadBtnText.textContent = originalLabel;
-                        downloadBtn.disabled = false;
-                    }, 1800);
-                    return;
-                }
+                downloadBtnText.textContent = tUi('Downloaded!');
+                if (exportStatus) exportStatus.textContent = tUi('Downloaded!');
+                setTimeout(() => {
+                    downloadBtnText.textContent = originalLabel;
+                    downloadBtn.disabled = false;
+                }, 1800);
             } catch (err) {
                 console.error('Squad image export failed:', err);
                 downloadBtnText.textContent = tUi('Export failed');
@@ -1279,7 +1399,6 @@
 
         downloadBtn.addEventListener('click', downloadSquadImage);
 
-        // Initial render
         renderPitch();
     }
 

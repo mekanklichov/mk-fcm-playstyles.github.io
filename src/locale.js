@@ -227,7 +227,26 @@
         'Squad pitch preview': 'Tarkib maydoni ko‘rinishi',
         'Interactive football pitch': 'Interaktiv futbol maydoni',
         'Squad summary': 'Tarkib xulosasi',
-        'No matching PlayStyles. Try another name or category.': 'Mos PlayStyle topilmadi. Boshqa nom yoki turkumni sinab ko‘ring.'
+        'No matching PlayStyles. Try another name or category.': 'Mos PlayStyle topilmadi. Boshqa nom yoki turkumni sinab ko‘ring.',
+        'Level Mix': 'Darajalar tarkibi',
+        'Trait Labels': 'Nom yorliqlari',
+        'Clear Pitch': 'Maydonni tozalash',
+        'Download Squad PNG': 'Tarkibni PNG yuklab olish',
+        'Choose formation': 'Sxemani tanlang',
+        'Tap any position to pick up to 3 PlayStyles with mixed levels': 'Har bir pozitsiyaga turli darajadagi 3 tagacha PlayStyle tanlang',
+        'Pick Silver, Gold, or Violet per trait': 'Har bir xususiyat uchun Kumush, Oltin yoki Binafsha darajani tanlang',
+        'Attacking • CAM + Wingers': 'Hujumkor • CAM + qanotlar',
+        'Balanced • CDM Anchor': 'Muvozanatli • CDM tayanch',
+        'Control • 3 Central Mids': 'Nazorat • 3 markaziy yarim himoya',
+        'All-Out Attack • 4 Forwards': 'To‘liq hujum • 4 hujumchi',
+        'Diamond • Dual Strikers': 'Romb • 2 hujumchi',
+        'Wide Diamond • LM & RM': 'Keng romb • LM va RM',
+        'Playmaker • Triple CAM': 'Pleymer • 3 CAM',
+        'Balanced • Double Pivot': 'Muvozanatli • juft tayanch',
+        'Classic • Two Banks of Four': 'Klassik • 4–4 blok',
+        'Midfield Overload • 3 CBs': 'Markaz ustunligi • 3 CB',
+        'High Press • Wingers + Diamond': 'Yuqori pressing • qanot + romb',
+        'Counter • Wing-Backs': 'Qarshi hujum • qanot himoyachilar'
     };
 
     const p = {
@@ -448,6 +467,7 @@
 
     function installSwitcher() {
         const host = document.querySelector('.ps-nav-pager') ||
+            document.querySelector('.squad-header-controls') ||
             document.querySelector('.header-top-bar') ||
             document.querySelector('.nav-inner');
         if (!host || host.querySelector('.language-switcher')) return;
