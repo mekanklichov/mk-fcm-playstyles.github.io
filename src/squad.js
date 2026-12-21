@@ -12,6 +12,9 @@
 
     const ROLE_META = {
         ST:  { label: 'Striker', group: 'att', recKey: 'ST' },
+        CF:  { label: 'Center Forward', group: 'att', recKey: 'CF' },
+        LF:  { label: 'Left Forward', group: 'att', recKey: 'LF' },
+        RF:  { label: 'Right Forward', group: 'att', recKey: 'RF' },
         LW:  { label: 'Left Winger', group: 'att', recKey: 'LW' },
         RW:  { label: 'Right Winger', group: 'att', recKey: 'RW' },
         CAM: { label: 'Attacking Midfield', group: 'mid', recKey: 'CAM' },
@@ -28,24 +31,52 @@
     };
 
     const FORMATION_INFO = {
+        // 4-Back (22)
         '4-3-3 Attack': 'Attacking • CAM + Wingers',
         '4-3-3 Holding': 'Balanced • CDM Anchor',
         '4-3-3 Flat': 'Control • 3 Central Mids',
+        '4-3-3 Defend': 'Defensive • Dual CDM + CM',
+        '4-3-3 False 9': 'Possession • Deep CF Playmaker',
+        '4-2-1-3': 'Meta Counter • Dual CDM + CAM',
         '4-2-4': 'All-Out Attack • 4 Forwards',
         '4-1-2-1-2 Narrow': 'Diamond • Dual Strikers',
         '4-1-2-1-2 Wide': 'Wide Diamond • LM & RM',
+        '4-2-2-2': 'Box Midfield • Dual CAM + Dual CDM',
         '4-2-3-1 Narrow': 'Playmaker • Triple CAM',
         '4-2-3-1 Wide': 'Balanced • Double Pivot',
+        '4-3-1-2': 'Narrow Press • 3 CMs + CAM',
+        '4-3-2-1': 'Christmas Tree • LF & RF',
+        '4-1-3-2': 'Attacking Spine • CAM + Dual ST',
+        '4-1-4-1': 'Midfield Shield • CDM + Flat Four',
         '4-4-2 Flat': 'Classic • Two Banks of Four',
-        '3-5-2': 'Midfield Overload • 3 CBs',
+        '4-4-2 Holding': 'Defensive • Dual CDM Block',
+        '4-4-1-1 Attack': 'Second Striker • CF Behind ST',
+        '4-4-1-1 Flat': 'Structured Link • CAM + Flat Four',
+        '4-5-1': 'Dual Playmaker • 2 CAMs + Wide Mids',
+        '4-5-1 Flat': 'Midfield Wall • Five Across Middle',
+        // 3-Back (7)
+        '3-5-2': 'Midfield Overload • Dual CDM + CAM',
+        '3-4-3 Flat': 'Wide Overload • Wingers + 4 Mids',
         '3-4-3 Diamond': 'High Press • Wingers + Diamond',
-        '5-2-2-1': 'Counter • Wing-Backs'
+        '3-4-1-2': 'Attacking Trio • CAM Behind Dual ST',
+        '3-4-2-1': 'Half-Space Press • LF & RF + 4 Mids',
+        '3-5-1-1': 'Deep Striker • CF + Dual CDM',
+        '3-1-4-2': 'Anchor & Wing • CDM + Dual ST',
+        // 5-Back (5)
+        '5-2-2-1': 'Counter • Wingers + Wing-Backs',
+        '5-2-1-2': 'Counter Spine • CAM + Dual ST',
+        '5-3-2': 'Solid Core • 3 Central Mids',
+        '5-4-1': 'Low Block • Flat Four Midfield',
+        '5-4-1 Holding': 'Fortress • Diamond Midfield + 5 Back'
     };
 
     const RECOMMENDED_COMBOS = {
         LW:  ['Trickster', 'Rapid', 'Finesse Expert'],
         RW:  ['Trickster', 'Rapid', 'Finesse Expert'],
         ST:  ['Finesse Expert', 'Rapid', 'Clinical Finisher'],
+        CF:  ['Finesse Expert', 'Incisive Through Pass', 'Trickster'],
+        LF:  ['Finesse Expert', 'Rapid', 'Trickster'],
+        RF:  ['Finesse Expert', 'Rapid', 'Trickster'],
         CAM: ['Power Shot', 'Finesse Expert', 'Incisive Through Pass'],
         CM:  ['Tiki Taka', 'Bullet Pass', 'Relentless'],
         LM:  ['Accelerator', 'Rapid', 'Whipped Cross'],
@@ -84,162 +115,236 @@
         'Rush Out': 'Rush Out'
     };
 
+    const slot = (id, pos, x, y) => ({ id, pos, x, y });
+
+    const BACK_4 = [
+        slot('lb', 'LB', 12, 70),
+        slot('lcb', 'CB', 37, 73),
+        slot('rcb', 'CB', 63, 73),
+        slot('rb', 'RB', 88, 70),
+        slot('gk', 'GK', 50, 90)
+    ];
+
+    const BACK_3 = [
+        slot('lcb', 'CB', 23, 72),
+        slot('cb', 'CB', 50, 75),
+        slot('rcb', 'CB', 77, 72),
+        slot('gk', 'GK', 50, 90)
+    ];
+
+    const BACK_5 = [
+        slot('lwb', 'LWB', 11.5, 64),
+        slot('lcb', 'CB', 30.5, 73),
+        slot('cb', 'CB', 50, 75),
+        slot('rcb', 'CB', 69.5, 73),
+        slot('rwb', 'RWB', 88.5, 64),
+        slot('gk', 'GK', 50, 90)
+    ];
+
     const FORMATIONS = {
+        // 4-Back (22)
         '4-3-3 Attack': [
-            { id: 'lw', pos: 'LW', x: 18, y: 16 },
-            { id: 'st', pos: 'ST', x: 50, y: 11 },
-            { id: 'rw', pos: 'RW', x: 82, y: 16 },
-            { id: 'cam', pos: 'CAM', x: 50, y: 34 },
-            { id: 'lcm', pos: 'CM', x: 26, y: 48 },
-            { id: 'rcm', pos: 'CM', x: 74, y: 48 },
-            { id: 'lb', pos: 'LB', x: 13, y: 69 },
-            { id: 'lcb', pos: 'CB', x: 37.5, y: 72 },
-            { id: 'rcb', pos: 'CB', x: 62.5, y: 72 },
-            { id: 'rb', pos: 'RB', x: 87, y: 69 },
-            { id: 'gk', pos: 'GK', x: 50, y: 89 }
+            slot('lw', 'LW', 17, 16), slot('st', 'ST', 50, 10), slot('rw', 'RW', 83, 16),
+            slot('cam', 'CAM', 50, 33),
+            slot('lcm', 'CM', 26, 48), slot('rcm', 'CM', 74, 48),
+            ...BACK_4
         ],
         '4-3-3 Holding': [
-            { id: 'lw', pos: 'LW', x: 18, y: 16 },
-            { id: 'st', pos: 'ST', x: 50, y: 11 },
-            { id: 'rw', pos: 'RW', x: 82, y: 16 },
-            { id: 'lcm', pos: 'CM', x: 26, y: 38 },
-            { id: 'rcm', pos: 'CM', x: 74, y: 38 },
-            { id: 'cdm', pos: 'CDM', x: 50, y: 52 },
-            { id: 'lb', pos: 'LB', x: 13, y: 69 },
-            { id: 'lcb', pos: 'CB', x: 37.5, y: 72 },
-            { id: 'rcb', pos: 'CB', x: 62.5, y: 72 },
-            { id: 'rb', pos: 'RB', x: 87, y: 69 },
-            { id: 'gk', pos: 'GK', x: 50, y: 89 }
+            slot('lw', 'LW', 17, 16), slot('st', 'ST', 50, 10), slot('rw', 'RW', 83, 16),
+            slot('lcm', 'CM', 26, 38), slot('rcm', 'CM', 74, 38),
+            slot('cdm', 'CDM', 50, 53),
+            ...BACK_4
         ],
         '4-3-3 Flat': [
-            { id: 'lw', pos: 'LW', x: 18, y: 16 },
-            { id: 'st', pos: 'ST', x: 50, y: 11 },
-            { id: 'rw', pos: 'RW', x: 82, y: 16 },
-            { id: 'lcm', pos: 'CM', x: 22, y: 44 },
-            { id: 'cm', pos: 'CM', x: 50, y: 46 },
-            { id: 'rcm', pos: 'CM', x: 78, y: 44 },
-            { id: 'lb', pos: 'LB', x: 13, y: 69 },
-            { id: 'lcb', pos: 'CB', x: 37.5, y: 72 },
-            { id: 'rcb', pos: 'CB', x: 62.5, y: 72 },
-            { id: 'rb', pos: 'RB', x: 87, y: 69 },
-            { id: 'gk', pos: 'GK', x: 50, y: 89 }
+            slot('lw', 'LW', 17, 16), slot('st', 'ST', 50, 10), slot('rw', 'RW', 83, 16),
+            slot('lcm', 'CM', 22, 44), slot('cm', 'CM', 50, 47), slot('rcm', 'CM', 78, 44),
+            ...BACK_4
+        ],
+        '4-3-3 Defend': [
+            slot('lw', 'LW', 17, 16), slot('st', 'ST', 50, 10), slot('rw', 'RW', 83, 16),
+            slot('cm', 'CM', 50, 37),
+            slot('lcdm', 'CDM', 27, 52), slot('rcdm', 'CDM', 73, 52),
+            ...BACK_4
+        ],
+        '4-3-3 False 9': [
+            slot('lw', 'LW', 17, 15), slot('cf', 'CF', 50, 21), slot('rw', 'RW', 83, 15),
+            slot('lcm', 'CM', 24, 39), slot('rcm', 'CM', 76, 39),
+            slot('cdm', 'CDM', 50, 54),
+            ...BACK_4
+        ],
+        '4-2-1-3': [
+            slot('lw', 'LW', 17, 16), slot('st', 'ST', 50, 10), slot('rw', 'RW', 83, 16),
+            slot('cam', 'CAM', 50, 33),
+            slot('lcdm', 'CDM', 31, 51), slot('rcdm', 'CDM', 69, 51),
+            ...BACK_4
         ],
         '4-2-4': [
-            { id: 'lw', pos: 'LW', x: 14, y: 17 },
-            { id: 'lst', pos: 'ST', x: 38, y: 11 },
-            { id: 'rst', pos: 'ST', x: 62, y: 11 },
-            { id: 'rw', pos: 'RW', x: 86, y: 17 },
-            { id: 'lcm', pos: 'CM', x: 34, y: 45 },
-            { id: 'rcm', pos: 'CM', x: 66, y: 45 },
-            { id: 'lb', pos: 'LB', x: 13, y: 69 },
-            { id: 'lcb', pos: 'CB', x: 37.5, y: 72 },
-            { id: 'rcb', pos: 'CB', x: 62.5, y: 72 },
-            { id: 'rb', pos: 'RB', x: 87, y: 69 },
-            { id: 'gk', pos: 'GK', x: 50, y: 89 }
+            slot('lw', 'LW', 13, 17), slot('lst', 'ST', 38, 10), slot('rst', 'ST', 62, 10), slot('rw', 'RW', 87, 17),
+            slot('lcm', 'CM', 34, 45), slot('rcm', 'CM', 66, 45),
+            ...BACK_4
         ],
         '4-1-2-1-2 Narrow': [
-            { id: 'lst', pos: 'ST', x: 36, y: 12 },
-            { id: 'rst', pos: 'ST', x: 64, y: 12 },
-            { id: 'cam', pos: 'CAM', x: 50, y: 29 },
-            { id: 'lcm', pos: 'CM', x: 25, y: 43 },
-            { id: 'rcm', pos: 'CM', x: 75, y: 43 },
-            { id: 'cdm', pos: 'CDM', x: 50, y: 55 },
-            { id: 'lb', pos: 'LB', x: 13, y: 70 },
-            { id: 'lcb', pos: 'CB', x: 37.5, y: 73 },
-            { id: 'rcb', pos: 'CB', x: 62.5, y: 73 },
-            { id: 'rb', pos: 'RB', x: 87, y: 70 },
-            { id: 'gk', pos: 'GK', x: 50, y: 89 }
+            slot('lst', 'ST', 36, 11), slot('rst', 'ST', 64, 11),
+            slot('cam', 'CAM', 50, 28),
+            slot('lcm', 'CM', 25, 42), slot('rcm', 'CM', 75, 42),
+            slot('cdm', 'CDM', 50, 55),
+            ...BACK_4
         ],
         '4-1-2-1-2 Wide': [
-            { id: 'lst', pos: 'ST', x: 36, y: 12 },
-            { id: 'rst', pos: 'ST', x: 64, y: 12 },
-            { id: 'cam', pos: 'CAM', x: 50, y: 29 },
-            { id: 'lm', pos: 'LM', x: 14, y: 44 },
-            { id: 'rm', pos: 'RM', x: 86, y: 44 },
-            { id: 'cdm', pos: 'CDM', x: 50, y: 55 },
-            { id: 'lb', pos: 'LB', x: 13, y: 70 },
-            { id: 'lcb', pos: 'CB', x: 37.5, y: 73 },
-            { id: 'rcb', pos: 'CB', x: 62.5, y: 73 },
-            { id: 'rb', pos: 'RB', x: 87, y: 70 },
-            { id: 'gk', pos: 'GK', x: 50, y: 89 }
+            slot('lst', 'ST', 36, 11), slot('rst', 'ST', 64, 11),
+            slot('cam', 'CAM', 50, 28),
+            slot('lm', 'LM', 14, 43), slot('rm', 'RM', 86, 43),
+            slot('cdm', 'CDM', 50, 55),
+            ...BACK_4
+        ],
+        '4-2-2-2': [
+            slot('lst', 'ST', 36, 11), slot('rst', 'ST', 64, 11),
+            slot('lcam', 'CAM', 23, 32), slot('rcam', 'CAM', 77, 32),
+            slot('lcdm', 'CDM', 35, 52), slot('rcdm', 'CDM', 65, 52),
+            ...BACK_4
         ],
         '4-2-3-1 Narrow': [
-            { id: 'st', pos: 'ST', x: 50, y: 11 },
-            { id: 'lcam', pos: 'CAM', x: 21, y: 31 },
-            { id: 'cam', pos: 'CAM', x: 50, y: 29 },
-            { id: 'rcam', pos: 'CAM', x: 79, y: 31 },
-            { id: 'lcdm', pos: 'CDM', x: 35, y: 51 },
-            { id: 'rcdm', pos: 'CDM', x: 65, y: 51 },
-            { id: 'lb', pos: 'LB', x: 13, y: 70 },
-            { id: 'lcb', pos: 'CB', x: 37.5, y: 73 },
-            { id: 'rcb', pos: 'CB', x: 62.5, y: 73 },
-            { id: 'rb', pos: 'RB', x: 87, y: 70 },
-            { id: 'gk', pos: 'GK', x: 50, y: 89 }
+            slot('st', 'ST', 50, 10),
+            slot('lcam', 'CAM', 21, 30), slot('cam', 'CAM', 50, 28), slot('rcam', 'CAM', 79, 30),
+            slot('lcdm', 'CDM', 35, 51), slot('rcdm', 'CDM', 65, 51),
+            ...BACK_4
         ],
         '4-2-3-1 Wide': [
-            { id: 'st', pos: 'ST', x: 50, y: 11 },
-            { id: 'lm', pos: 'LM', x: 15, y: 32 },
-            { id: 'cam', pos: 'CAM', x: 50, y: 30 },
-            { id: 'rm', pos: 'RM', x: 85, y: 32 },
-            { id: 'lcdm', pos: 'CDM', x: 35, y: 51 },
-            { id: 'rcdm', pos: 'CDM', x: 65, y: 51 },
-            { id: 'lb', pos: 'LB', x: 13, y: 70 },
-            { id: 'lcb', pos: 'CB', x: 37.5, y: 73 },
-            { id: 'rcb', pos: 'CB', x: 62.5, y: 73 },
-            { id: 'rb', pos: 'RB', x: 87, y: 70 },
-            { id: 'gk', pos: 'GK', x: 50, y: 89 }
+            slot('st', 'ST', 50, 10),
+            slot('lm', 'LM', 14, 32), slot('cam', 'CAM', 50, 29), slot('rm', 'RM', 86, 32),
+            slot('lcdm', 'CDM', 35, 51), slot('rcdm', 'CDM', 65, 51),
+            ...BACK_4
+        ],
+        '4-3-1-2': [
+            slot('lst', 'ST', 36, 11), slot('rst', 'ST', 64, 11),
+            slot('cam', 'CAM', 50, 28),
+            slot('lcm', 'CM', 22, 46), slot('cm', 'CM', 50, 50), slot('rcm', 'CM', 78, 46),
+            ...BACK_4
+        ],
+        '4-3-2-1': [
+            slot('st', 'ST', 50, 10),
+            slot('lf', 'LF', 27, 24), slot('rf', 'RF', 73, 24),
+            slot('lcm', 'CM', 22, 45), slot('cm', 'CM', 50, 49), slot('rcm', 'CM', 78, 45),
+            ...BACK_4
+        ],
+        '4-1-3-2': [
+            slot('lst', 'ST', 36, 11), slot('rst', 'ST', 64, 11),
+            slot('cam', 'CAM', 50, 28),
+            slot('lm', 'LM', 14, 39), slot('rm', 'RM', 86, 39),
+            slot('cdm', 'CDM', 50, 54),
+            ...BACK_4
+        ],
+        '4-1-4-1': [
+            slot('st', 'ST', 50, 11),
+            slot('lm', 'LM', 13, 35), slot('lcm', 'CM', 38, 38), slot('rcm', 'CM', 62, 38), slot('rm', 'RM', 87, 35),
+            slot('cdm', 'CDM', 50, 55),
+            ...BACK_4
         ],
         '4-4-2 Flat': [
-            { id: 'lst', pos: 'ST', x: 36, y: 13 },
-            { id: 'rst', pos: 'ST', x: 64, y: 13 },
-            { id: 'lm', pos: 'LM', x: 13, y: 43 },
-            { id: 'lcm', pos: 'CM', x: 37.5, y: 46 },
-            { id: 'rcm', pos: 'CM', x: 62.5, y: 46 },
-            { id: 'rm', pos: 'RM', x: 87, y: 43 },
-            { id: 'lb', pos: 'LB', x: 13, y: 69 },
-            { id: 'lcb', pos: 'CB', x: 37.5, y: 72 },
-            { id: 'rcb', pos: 'CB', x: 62.5, y: 72 },
-            { id: 'rb', pos: 'RB', x: 87, y: 69 },
-            { id: 'gk', pos: 'GK', x: 50, y: 89 }
+            slot('lst', 'ST', 36, 12), slot('rst', 'ST', 64, 12),
+            slot('lm', 'LM', 13, 42), slot('lcm', 'CM', 38, 46), slot('rcm', 'CM', 62, 46), slot('rm', 'RM', 87, 42),
+            ...BACK_4
         ],
+        '4-4-2 Holding': [
+            slot('lst', 'ST', 36, 12), slot('rst', 'ST', 64, 12),
+            slot('lm', 'LM', 13, 40), slot('lcdm', 'CDM', 38, 51), slot('rcdm', 'CDM', 62, 51), slot('rm', 'RM', 87, 40),
+            ...BACK_4
+        ],
+        '4-4-1-1 Attack': [
+            slot('st', 'ST', 50, 10),
+            slot('cf', 'CF', 50, 26),
+            slot('lm', 'LM', 13, 43), slot('lcm', 'CM', 38, 47), slot('rcm', 'CM', 62, 47), slot('rm', 'RM', 87, 43),
+            ...BACK_4
+        ],
+        '4-4-1-1 Flat': [
+            slot('st', 'ST', 50, 10),
+            slot('cam', 'CAM', 50, 27),
+            slot('lm', 'LM', 13, 45), slot('lcm', 'CM', 38, 49), slot('rcm', 'CM', 62, 49), slot('rm', 'RM', 87, 45),
+            ...BACK_4
+        ],
+        '4-5-1': [
+            slot('st', 'ST', 50, 10),
+            slot('lcam', 'CAM', 28, 29), slot('rcam', 'CAM', 72, 29),
+            slot('lm', 'LM', 13, 45), slot('cm', 'CM', 50, 50), slot('rm', 'RM', 87, 45),
+            ...BACK_4
+        ],
+        '4-5-1 Flat': [
+            slot('st', 'ST', 50, 11),
+            slot('lm', 'LM', 11.5, 39), slot('lcm', 'CM', 30.5, 46), slot('cm', 'CM', 50, 49), slot('rcm', 'CM', 69.5, 46), slot('rm', 'RM', 88.5, 39),
+            ...BACK_4
+        ],
+        // 3-Back (7)
         '3-5-2': [
-            { id: 'lst', pos: 'ST', x: 36, y: 12 },
-            { id: 'rst', pos: 'ST', x: 64, y: 12 },
-            { id: 'cam', pos: 'CAM', x: 50, y: 30 },
-            { id: 'lm', pos: 'LM', x: 14, y: 45 },
-            { id: 'lcdm', pos: 'CDM', x: 36, y: 52 },
-            { id: 'rcdm', pos: 'CDM', x: 64, y: 52 },
-            { id: 'rm', pos: 'RM', x: 86, y: 45 },
-            { id: 'lcb', pos: 'CB', x: 24, y: 72 },
-            { id: 'cb', pos: 'CB', x: 50, y: 74 },
-            { id: 'rcb', pos: 'CB', x: 76, y: 72 },
-            { id: 'gk', pos: 'GK', x: 50, y: 89 }
+            slot('lst', 'ST', 36, 11), slot('rst', 'ST', 64, 11),
+            slot('cam', 'CAM', 50, 29),
+            slot('lm', 'LM', 13, 43), slot('lcdm', 'CDM', 36, 52), slot('rcdm', 'CDM', 64, 52), slot('rm', 'RM', 87, 43),
+            ...BACK_3
+        ],
+        '3-4-3 Flat': [
+            slot('lw', 'LW', 17, 15), slot('st', 'ST', 50, 10), slot('rw', 'RW', 83, 15),
+            slot('lm', 'LM', 13, 43), slot('lcm', 'CM', 38, 46), slot('rcm', 'CM', 62, 46), slot('rm', 'RM', 87, 43),
+            ...BACK_3
         ],
         '3-4-3 Diamond': [
-            { id: 'lw', pos: 'LW', x: 18, y: 15 },
-            { id: 'st', pos: 'ST', x: 50, y: 11 },
-            { id: 'rw', pos: 'RW', x: 82, y: 15 },
-            { id: 'cam', pos: 'CAM', x: 50, y: 31 },
-            { id: 'lm', pos: 'LM', x: 14, y: 45 },
-            { id: 'rm', pos: 'RM', x: 86, y: 45 },
-            { id: 'cdm', pos: 'CDM', x: 50, y: 56 },
-            { id: 'lcb', pos: 'CB', x: 24, y: 72 },
-            { id: 'cb', pos: 'CB', x: 50, y: 74 },
-            { id: 'rcb', pos: 'CB', x: 76, y: 72 },
-            { id: 'gk', pos: 'GK', x: 50, y: 89 }
+            slot('lw', 'LW', 17, 15), slot('st', 'ST', 50, 10), slot('rw', 'RW', 83, 15),
+            slot('cam', 'CAM', 50, 30),
+            slot('lm', 'LM', 14, 44), slot('rm', 'RM', 86, 44),
+            slot('cdm', 'CDM', 50, 56),
+            ...BACK_3
         ],
+        '3-4-1-2': [
+            slot('lst', 'ST', 36, 11), slot('rst', 'ST', 64, 11),
+            slot('cam', 'CAM', 50, 29),
+            slot('lm', 'LM', 13, 45), slot('lcm', 'CM', 38, 49), slot('rcm', 'CM', 62, 49), slot('rm', 'RM', 87, 45),
+            ...BACK_3
+        ],
+        '3-4-2-1': [
+            slot('st', 'ST', 50, 10),
+            slot('lf', 'LF', 27, 24), slot('rf', 'RF', 73, 24),
+            slot('lm', 'LM', 13, 44), slot('lcm', 'CM', 38, 48), slot('rcm', 'CM', 62, 48), slot('rm', 'RM', 87, 44),
+            ...BACK_3
+        ],
+        '3-5-1-1': [
+            slot('st', 'ST', 50, 10),
+            slot('cf', 'CF', 50, 25),
+            slot('lm', 'LM', 13, 40), slot('cm', 'CM', 50, 40), slot('rm', 'RM', 87, 40),
+            slot('lcdm', 'CDM', 34, 55), slot('rcdm', 'CDM', 66, 55),
+            ...BACK_3
+        ],
+        '3-1-4-2': [
+            slot('lst', 'ST', 36, 11), slot('rst', 'ST', 64, 11),
+            slot('lm', 'LM', 13, 36), slot('lcm', 'CM', 38, 40), slot('rcm', 'CM', 62, 40), slot('rm', 'RM', 87, 36),
+            slot('cdm', 'CDM', 50, 56),
+            ...BACK_3
+        ],
+        // 5-Back (5)
         '5-2-2-1': [
-            { id: 'lw', pos: 'LW', x: 20, y: 15 },
-            { id: 'st', pos: 'ST', x: 50, y: 11 },
-            { id: 'rw', pos: 'RW', x: 80, y: 15 },
-            { id: 'lcm', pos: 'CM', x: 35, y: 43 },
-            { id: 'rcm', pos: 'CM', x: 65, y: 43 },
-            { id: 'lwb', pos: 'LWB', x: 10, y: 63 },
-            { id: 'lcb', pos: 'CB', x: 29.5, y: 72 },
-            { id: 'cb', pos: 'CB', x: 50, y: 74 },
-            { id: 'rcb', pos: 'CB', x: 70.5, y: 72 },
-            { id: 'rwb', pos: 'RWB', x: 90, y: 63 },
-            { id: 'gk', pos: 'GK', x: 50, y: 89 }
+            slot('lw', 'LW', 19, 15), slot('st', 'ST', 50, 10), slot('rw', 'RW', 81, 15),
+            slot('lcm', 'CM', 35, 42), slot('rcm', 'CM', 65, 42),
+            ...BACK_5
+        ],
+        '5-2-1-2': [
+            slot('lst', 'ST', 36, 11), slot('rst', 'ST', 64, 11),
+            slot('cam', 'CAM', 50, 29),
+            slot('lcm', 'CM', 33, 45), slot('rcm', 'CM', 67, 45),
+            ...BACK_5
+        ],
+        '5-3-2': [
+            slot('lst', 'ST', 36, 11), slot('rst', 'ST', 64, 11),
+            slot('lcm', 'CM', 24, 42), slot('cm', 'CM', 50, 46), slot('rcm', 'CM', 76, 42),
+            ...BACK_5
+        ],
+        '5-4-1': [
+            slot('st', 'ST', 50, 11),
+            slot('lm', 'LM', 13, 38), slot('lcm', 'CM', 38, 43), slot('rcm', 'CM', 62, 43), slot('rm', 'RM', 87, 38),
+            ...BACK_5
+        ],
+        '5-4-1 Holding': [
+            slot('st', 'ST', 50, 10),
+            slot('cam', 'CAM', 50, 26),
+            slot('lm', 'LM', 15, 39), slot('rm', 'RM', 85, 39),
+            slot('cdm', 'CDM', 50, 50),
+            ...BACK_5
         ]
     };
 
@@ -413,6 +518,8 @@
         let state = loadState(bySlug, byName);
         let editingSlot = -1;
         let pickerCategory = 'ALL';
+        let formationGroup = 'ALL';
+        let formationQuery = '';
 
         // Toolbar elements
         const squadNameInput = document.getElementById('squadNameInput');
@@ -458,13 +565,67 @@
 
         squadNameInput.value = state.teamName;
 
-        function renderFormationControl() {
-            const slots = FORMATIONS[state.formation];
-            formationTriggerMini.innerHTML = renderMiniPitchHtml(slots);
-            formationTriggerName.textContent = state.formation;
-            formationTriggerSub.textContent = tUi(FORMATION_INFO[state.formation] || '');
+        const FORMATION_GROUPS = [
+            { id: '4', label: '4-Back', heading: '4-Back Formations' },
+            { id: '3', label: '3-Back', heading: '3-Back Formations' },
+            { id: '5', label: '5-Back', heading: '5-Back Formations' }
+        ];
+        const allFormationNames = Object.keys(FORMATIONS);
+        const formationGroupCounts = {
+            ALL: allFormationNames.length,
+            '4': allFormationNames.filter(n => n.startsWith('4-')).length,
+            '3': allFormationNames.filter(n => n.startsWith('3-')).length,
+            '5': allFormationNames.filter(n => n.startsWith('5-')).length
+        };
 
-            const optionsHtml = Object.keys(FORMATIONS).map(name => {
+        // Build persistent header once so typing in search never drops focus
+        formationMenu.innerHTML = `<div class="formation-menu-header">
+            <div class="formation-tabs" role="group" aria-label="${escapeHtml(tUi('Choose formation'))}">
+                <button type="button" class="formation-tab is-active" data-fgroup="ALL" aria-pressed="true">${escapeHtml(tUi('All'))} <span class="formation-tab-count">${formationGroupCounts.ALL}</span></button>
+                ${FORMATION_GROUPS.map(g => `<button type="button" class="formation-tab" data-fgroup="${g.id}" aria-pressed="false">${escapeHtml(tUi(g.label))} <span class="formation-tab-count">${formationGroupCounts[g.id]}</span></button>`).join('')}
+            </div>
+            <div class="formation-search-wrap">
+                <span class="squad-search-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </span>
+                <input type="search" id="formationSearchInput" class="formation-search-input" placeholder="${escapeHtml(tUi('Filter formations or positions (e.g. 4-2-1-3, Holding, CF)...'))}" aria-label="${escapeHtml(tUi('Filter formations'))}" autocomplete="off">
+                <button type="button" class="squad-search-clear formation-search-clear" id="formationSearchClear" aria-label="${escapeHtml(tUi('Clear search'))}">&times;</button>
+            </div>
+        </div>
+        <div class="formation-menu-body" id="formationMenuBody"></div>`;
+
+        const formationSearchInput = formationMenu.querySelector('#formationSearchInput');
+        const formationSearchClear = formationMenu.querySelector('#formationSearchClear');
+        const formationMenuBody = formationMenu.querySelector('#formationMenuBody');
+
+        function renderFormationMenuList() {
+            const q = normalizeText(formationQuery);
+            formationSearchClear.classList.toggle('is-visible', Boolean(formationQuery));
+
+            formationMenu.querySelectorAll('.formation-tab[data-fgroup]').forEach(tab => {
+                const active = tab.dataset.fgroup === formationGroup;
+                tab.classList.toggle('is-active', active);
+                tab.setAttribute('aria-pressed', String(active));
+            });
+
+            const matching = allFormationNames.filter(name => {
+                if (formationGroup !== 'ALL' && !name.startsWith(`${formationGroup}-`)) return false;
+                if (!q) return true;
+                const infoEn = FORMATION_INFO[name] || '';
+                const infoLoc = tUi(infoEn);
+                const posList = Array.from(new Set(FORMATIONS[name].map(s => s.pos))).join(' ');
+                return normalizeText(`${name} ${infoEn} ${infoLoc} ${posList}`).includes(q);
+            });
+
+            if (matching.length === 0) {
+                formationMenuBody.innerHTML = `<p role="status" class="formation-empty">${escapeHtml(tUi('No matching formations.'))}</p>`;
+                return;
+            }
+
+            const renderOption = name => {
                 const active = name === state.formation;
                 return `<button type="button" class="formation-option${active ? ' is-active' : ''}" role="option" aria-selected="${active}" data-formation="${escapeHtml(name)}">
                     ${renderMiniPitchHtml(FORMATIONS[name])}
@@ -473,13 +634,40 @@
                         <small>${escapeHtml(tUi(FORMATION_INFO[name] || ''))}</small>
                     </span>
                 </button>`;
-            }).join('');
-            formationMenu.innerHTML = `<div class="formation-grid">${optionsHtml}</div>`;
+            };
+
+            const sections = FORMATION_GROUPS.filter(g => formationGroup === 'ALL' || formationGroup === g.id)
+                .map(g => {
+                    const items = matching.filter(name => name.startsWith(`${g.id}-`));
+                    if (items.length === 0) return '';
+                    return `<div class="formation-group">
+                        <div class="formation-group-heading"><span>${escapeHtml(tUi(g.heading))}</span><span>${items.length}</span></div>
+                        <div class="formation-grid">${items.map(renderOption).join('')}</div>
+                    </div>`;
+                })
+                .filter(Boolean)
+                .join('');
+
+            formationMenuBody.innerHTML = sections;
+        }
+
+        function renderFormationControl() {
+            const slots = FORMATIONS[state.formation];
+            formationTriggerMini.innerHTML = renderMiniPitchHtml(slots);
+            formationTriggerName.textContent = state.formation;
+            formationTriggerSub.textContent = tUi(FORMATION_INFO[state.formation] || '');
+            renderFormationMenuList();
         }
 
         function setFormationMenuOpen(open) {
             formationMenu.hidden = !open;
             formationTrigger.setAttribute('aria-expanded', String(open));
+            if (open) {
+                const activeOpt = formationMenuBody.querySelector('.formation-option.is-active');
+                if (activeOpt && typeof activeOpt.scrollIntoView === 'function') {
+                    activeOpt.scrollIntoView({ block: 'nearest' });
+                }
+            }
         }
 
         function syncToggleNamesButton() {
@@ -598,11 +786,11 @@
                 return [];
             });
 
-            // Carry over WB <-> FB when switching between 4-back and 5-back
-            const wingPairs = [['LWB', 'LB'], ['RWB', 'RB']];
+            // Carry over compatible roles when switching formations (WB<->FB, LF/RF<->LW/RW, CF<->ST/CAM)
+            const equivPairs = [['LWB', 'LB'], ['RWB', 'RB'], ['LF', 'LW'], ['RF', 'RW'], ['CF', 'ST'], ['CF', 'CAM']];
             FORMATIONS[nextFormation].forEach((slot, idx) => {
                 if (newSlots[idx].length > 0) return;
-                for (const [a, b] of wingPairs) {
+                for (const [a, b] of equivPairs) {
                     const altPos = slot.pos === a ? b : (slot.pos === b ? a : null);
                     if (altPos) {
                         const altQueue = pool.get(altPos);
@@ -748,11 +936,29 @@
         });
 
         formationMenu.addEventListener('click', event => {
+            const tab = event.target.closest('.formation-tab[data-fgroup]');
+            if (tab) {
+                formationGroup = tab.dataset.fgroup;
+                renderFormationMenuList();
+                return;
+            }
             const opt = event.target.closest('.formation-option[data-formation]');
             if (!opt) return;
             switchFormation(opt.dataset.formation);
             setFormationMenuOpen(false);
             formationTrigger.focus();
+        });
+
+        formationSearchInput.addEventListener('input', () => {
+            formationQuery = formationSearchInput.value;
+            renderFormationMenuList();
+        });
+
+        formationSearchClear.addEventListener('click', () => {
+            formationQuery = '';
+            formationSearchInput.value = '';
+            renderFormationMenuList();
+            formationSearchInput.focus();
         });
 
         document.addEventListener('click', event => {
