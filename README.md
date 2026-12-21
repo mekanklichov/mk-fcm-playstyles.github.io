@@ -49,6 +49,7 @@ The site is fully localized in **English and Uzbek** across the main guide, full
 * **Search Feedback**: Matching text is highlighted, active filters appear as removable chips, and the empty state offers a one-tap reset.
 * **Focused Detail Pages**: Each PlayStyle opens with a quick tier and position summary, followed by collapsible level details and gameplay guidance.
 * **Tactical Squad Combinations**: Optimal PlayStyle configurations for every pitch position (LW, RW, ST, CAM, CM, LM, RM, CDM, CB, LB, RB, GK) with official logos and tier badges.
+* **Interactive PlayStyles Squad Builder (`src/squad.html`)**: Pick from 12 FC Mobile formations on a football pitch, assign up to 3 PlayStyles per position (no empty slot placeholders when fewer than 3 are picked), auto-fill meta recommendations, customize badge levels (Silver/Gold/Violet), and download your squad as a high-resolution PNG — works fully offline on `file://`.
 * **High-Level Accessibility**: Includes `@media (prefers-reduced-transparency: reduce)` and `@media (prefers-reduced-motion: reduce)` fallbacks, alongside WCAG AA contrast compliance for both dark and light modes.
 * **Zero Dependencies**: 100% pure vanilla HTML, modern CSS, and JavaScript. Runs directly from local filesystem (`file://`) with zero build steps or servers required.
 
@@ -176,6 +177,9 @@ Playstyles site/
 │   │   ├── anticipate.html       # Standalone page for Anticipate
 │   │   └── ... (20 more pages)
 │   ├── playstyles.html           # Full Catalog Overview (All 22 PlayStyles)
+│   ├── squad.html                # Interactive Football Pitch Squad Builder & PNG Exporter
+│   ├── squad.js                  # Squad Builder controller, formations & Canvas exporter
+│   ├── squad-icons-data.js       # Auto-generated base64 64px icons for offline file:// PNG export
 │   ├── theme.js                  # Theme Controller (Light/Dark mode, storage & system sync)
 │   ├── locale.js                 # Full-site Uzbek localization (renewed Latin), switcher & dynamic observer
 │   ├── script.js                 # Main page controller, search & filter logic

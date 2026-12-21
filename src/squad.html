@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayStyles Squad Builder — FC Mobile Guide</title>
+    <meta name="description" content="Choose your FC Mobile formation, assign up to 3 best PlayStyles per position on an interactive football pitch, and download your squad as an image.">
+    <meta property="og:title" content="PlayStyles Squad Builder — FC Mobile Guide">
+    <meta property="og:description" content="Build your ideal FC Mobile PlayStyles XI on a football pitch and export it as a high-resolution PNG.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;700&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=squad-1">
+    <script src="theme.js"></script>
+    <script src="locale.js"></script>
+</head>
+<body>
+
+    <header id="page-top">
+        <div class="header-top-bar" style="display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto 1.5rem;">
+            <a href="../index.html" class="details-back-btn">&larr; Back to Main Guide &amp; Tier List</a>
+            <button class="theme-toggle-btn" type="button" aria-label="Switch to light theme" title="Switch theme">
+                <svg class="theme-icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="theme-icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <span class="theme-label">Theme</span>
+            </button>
+        </div>
+        <h1 class="header-title">PlayStyles Squad Builder</h1>
+        <p class="header-subtitle">Choose Your Formation &amp; Build Your Ideal PlayStyles XI</p>
+    </header>
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav" id="stickyNav" aria-label="Section navigation">
+        <div class="nav-inner">
+            <span class="nav-brand">FCM Playstyles &bull; Squad</span>
+            <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mainNavLinks" aria-label="Open section navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-links" id="mainNavLinks">
+                <a href="../index.html" class="nav-link">&larr; Main Guide</a>
+                <a href="playstyles.html" class="nav-link">Detailed &amp; Compare</a>
+                <a href="../index.html#tier-list" class="nav-link">Tier List</a>
+                <a href="../index.html#combos" class="nav-link">Combos</a>
+            </div>
+            <button class="theme-toggle-btn" type="button" aria-label="Switch to light theme" title="Switch theme">
+                <svg class="theme-icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="theme-icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <span class="theme-label">Theme</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="container squad-builder-container">
+
+        <!-- Controls Panel -->
+        <section class="controls-panel squad-toolbar" aria-label="Squad builder controls">
+            <div class="squad-toolbar-grid">
+                <label class="squad-field">
+                    <span class="filter-label">Team Name</span>
+                    <input type="text" id="squadNameInput" class="squad-text-input" placeholder="My FC Mobile Squad" maxlength="36" autocomplete="off">
+                </label>
+
+                <label class="squad-field">
+                    <span class="filter-label">Formation</span>
+                    <select id="formationSelect" class="squad-select" aria-label="Formation"></select>
+                </label>
+
+                <div class="squad-field">
+                    <span class="filter-label">Badge Level</span>
+                    <fieldset class="level-switch squad-level-switch">
+                        <legend>Badge Level</legend>
+                        <label><input type="radio" name="squad-level" value="1"><span>Silver</span></label>
+                        <label><input type="radio" name="squad-level" value="2" checked><span>Gold</span></label>
+                        <label><input type="radio" name="squad-level" value="3"><span>Violet</span></label>
+                    </fieldset>
+                </div>
+            </div>
+
+            <div class="squad-toolbar-actions">
+                <div class="squad-actions-left">
+                    <button type="button" class="btn-filter" id="autoFillMetaBtn">Auto-Fill Meta</button>
+                    <button type="button" class="btn-filter squad-btn-danger" id="clearSquadBtn">Clear Squad</button>
+                    <button type="button" class="btn-filter active" id="toggleNamesBtn" aria-pressed="true">Show names</button>
+                </div>
+                <div class="squad-actions-right">
+                    <button type="button" class="browse-primary squad-download-btn" id="downloadSquadBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span id="downloadBtnText">Download Image</span>
+                    </button>
+                    <span id="exportStatus" class="sr-only" aria-live="polite"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Football Pitch Showcase -->
+        <section class="squad-pitch-frame" id="squadPitchFrame" aria-label="Squad pitch preview">
+            <div class="squad-pitch-header">
+                <div class="squad-pitch-title-group">
+                    <h2 class="squad-pitch-title" id="pitchTeamTitle">My FC Mobile Squad</h2>
+                    <span class="squad-pitch-hint">Tap any position to equip up to 3 PlayStyles</span>
+                </div>
+                <div class="squad-pitch-meta">
+                    <span class="squad-formation-badge" id="pitchFormationBadge">4-3-3 Attack</span>
+                    <span class="squad-filled-badge" id="pitchFilledCount"><span id="pitchFilledNum">0</span>/11</span>
+                </div>
+            </div>
+
+            <div class="squad-pitch" id="squadPitch" role="region" aria-label="Interactive football pitch">
+                <svg class="pitch-lines" viewBox="0 0 800 1000" preserveAspectRatio="none" aria-hidden="true">
+                    <!-- Outer boundary -->
+                    <rect x="26" y="26" width="748" height="948" rx="4" fill="none" stroke="currentColor" stroke-width="3.5"></rect>
+                    <!-- Corner arcs -->
+                    <path d="M 26 48 A 22 22 0 0 0 48 26" fill="none" stroke="currentColor" stroke-width="3"></path>
+                    <path d="M 752 26 A 22 22 0 0 0 774 48" fill="none" stroke="currentColor" stroke-width="3"></path>
+                    <path d="M 26 952 A 22 22 0 0 1 48 974" fill="none" stroke="currentColor" stroke-width="3"></path>
+                    <path d="M 774 952 A 22 22 0 0 0 752 974" fill="none" stroke="currentColor" stroke-width="3"></path>
+                    <!-- Halfway line & center circle -->
+                    <line x1="26" y1="500" x2="774" y2="500" stroke="currentColor" stroke-width="3.2"></line>
+                    <circle cx="400" cy="500" r="92" fill="none" stroke="currentColor" stroke-width="3.2"></circle>
+                    <circle cx="400" cy="500" r="6" fill="currentColor"></circle>
+                    <!-- Top penalty area -->
+                    <rect x="190" y="26" width="420" height="162" fill="none" stroke="currentColor" stroke-width="3.2"></rect>
+                    <rect x="302" y="26" width="196" height="58" fill="none" stroke="currentColor" stroke-width="3"></rect>
+                    <circle cx="400" cy="134" r="5" fill="currentColor"></circle>
+                    <path d="M 326 188 A 90 90 0 0 0 474 188" fill="none" stroke="currentColor" stroke-width="3"></path>
+                    <!-- Bottom penalty area -->
+                    <rect x="190" y="812" width="420" height="162" fill="none" stroke="currentColor" stroke-width="3.2"></rect>
+                    <rect x="302" y="916" width="196" height="58" fill="none" stroke="currentColor" stroke-width="3"></rect>
+                    <circle cx="400" cy="866" r="5" fill="currentColor"></circle>
+                    <path d="M 326 812 A 90 90 0 0 1 474 812" fill="none" stroke="currentColor" stroke-width="3"></path>
+                </svg>
+                <div class="pitch-nodes" id="pitchNodes"></div>
+            </div>
+        </section>
+
+        <!-- Squad Summary Bar -->
+        <section class="squad-summary-panel" id="squadSummary" aria-label="Squad summary">
+            <div class="squad-summary-stat">
+                <span class="filter-label">Positions Filled</span>
+                <strong class="squad-stat-value"><span id="summaryPositions">0</span> / 11</strong>
+            </div>
+            <div class="squad-summary-stat">
+                <span class="filter-label">Total PlayStyles</span>
+                <strong class="squad-stat-value" id="summaryTotal">0</strong>
+            </div>
+            <div class="squad-summary-tiers">
+                <span class="filter-label">Tier Breakdown</span>
+                <div class="squad-tier-pills" id="summaryTierPills"></div>
+            </div>
+        </section>
+
+        <!-- Position PlayStyle Picker Dialog -->
+        <dialog class="style-picker squad-picker" id="squadPicker" aria-labelledby="squadPickerTitle">
+            <div class="picker-head">
+                <div class="squad-picker-title-wrap">
+                    <h3 id="squadPickerTitle">Select PlayStyles</h3>
+                    <span class="squad-picker-count" id="squadPickerCount">0 / 3</span>
+                </div>
+                <button type="button" id="closeSquadPicker" aria-label="Close picker">&times;</button>
+            </div>
+
+            <div class="squad-selected-bar" id="squadSelectedBar" hidden></div>
+
+            <div class="squad-picker-quick">
+                <button type="button" class="btn-filter" id="pickerUseRecommended">Use Recommended</button>
+                <button type="button" class="btn-filter squad-btn-danger" id="pickerClearPos">Clear Position</button>
+            </div>
+
+            <input id="squadStyleSearch" type="search" placeholder="Search PlayStyles by name or category..." aria-label="Search PlayStyles">
+
+            <div class="filter-buttons squad-picker-cats" id="squadCategoryTabs" role="group" aria-label="Category filter">
+                <button type="button" class="btn-filter active" data-picker-cat="ALL">All</button>
+                <button type="button" class="btn-filter" data-picker-cat="RECOMMENDED">Recommended</button>
+                <button type="button" class="btn-filter" data-picker-cat="FINISHING">Finishing</button>
+                <button type="button" class="btn-filter" data-picker-cat="BALL CONTROL">Ball Control</button>
+                <button type="button" class="btn-filter" data-picker-cat="PASSING">Passing</button>
+                <button type="button" class="btn-filter" data-picker-cat="DEFENDING">Defending</button>
+                <button type="button" class="btn-filter" data-picker-cat="PHYSICAL">Physical</button>
+                <button type="button" class="btn-filter" data-picker-cat="GOALKEEPER">Goalkeeper</button>
+            </div>
+
+            <div class="picker-options" id="squadPickerOptions"></div>
+
+            <div class="squad-picker-footer">
+                <button type="button" class="browse-primary squad-done-btn" id="squadPickerDone">Done</button>
+            </div>
+        </dialog>
+
+        <div style="text-align: center; margin-top: 2.5rem; margin-bottom: 1.5rem;">
+            <a href="../index.html" class="details-back-btn">&larr; Return to Main Guide, Tier List &amp; Combos</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-main">EA SPORTS FC Mobile Playstyles Guide &bull; Interactive Squad Builder</p>
+            <p class="footer-meta">Last updated: October 2026 &bull; Not affiliated with EA Sports</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script src="script.js?v=squad-1"></script>
+    <script src="squad-icons-data.js?v=squad-1"></script>
+    <script src="squad.js?v=squad-1"></script>
+</body>
+</html>
