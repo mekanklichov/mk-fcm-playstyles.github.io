@@ -462,7 +462,7 @@
             const slots = FORMATIONS[state.formation];
             formationTriggerMini.innerHTML = renderMiniPitchHtml(slots);
             formationTriggerName.textContent = state.formation;
-            formationTriggerSub.textContent = FORMATION_INFO[state.formation] || '';
+            formationTriggerSub.textContent = tUi(FORMATION_INFO[state.formation] || '');
 
             const optionsHtml = Object.keys(FORMATIONS).map(name => {
                 const active = name === state.formation;
@@ -470,7 +470,7 @@
                     ${renderMiniPitchHtml(FORMATIONS[name])}
                     <span class="formation-option-copy">
                         <strong>${escapeHtml(name)}</strong>
-                        <small>${escapeHtml(FORMATION_INFO[name] || '')}</small>
+                        <small>${escapeHtml(tUi(FORMATION_INFO[name] || ''))}</small>
                     </span>
                 </button>`;
             }).join('');
@@ -516,14 +516,14 @@
             if (pitchLevelMix) {
                 pitchLevelMix.innerHTML = [3, 2, 1]
                     .filter(lvl => levelCounts[lvl] > 0)
-                    .map(lvl => `<span class="level-mix-pill mix-${lvl}" title="${LEVEL_LABELS[lvl]}"><i></i>${levelCounts[lvl]}</span>`)
+                    .map(lvl => `<span class="level-mix-pill mix-${lvl}" title="${escapeHtml(tUi(LEVEL_LABELS[lvl]))}"><i></i>${levelCounts[lvl]}</span>`)
                     .join('');
             }
 
             if (summaryLevelPills) {
                 summaryLevelPills.innerHTML = [3, 2, 1].map(lvl => {
                     const count = levelCounts[lvl];
-                    return `<span class="level-mix-pill mix-${lvl}${count === 0 ? ' is-zero' : ''}"><i></i>${LEVEL_LABELS[lvl]} <strong>${count}</strong></span>`;
+                    return `<span class="level-mix-pill mix-${lvl}${count === 0 ? ' is-zero' : ''}"><i></i>${escapeHtml(tUi(LEVEL_LABELS[lvl]))} <strong>${count}</strong></span>`;
                 }).join('');
             }
 
@@ -635,7 +635,7 @@
             selectedBar.innerHTML = items.map((entry, idx) => {
                 const ps = bySlug.get(entry.slug);
                 if (!ps) return '';
-                const lvlName = LEVEL_LABELS[entry.level] || 'Gold';
+                const lvlName = tUi(LEVEL_LABELS[entry.level] || 'Gold');
                 return `<div class="squad-selected-chip">
                     <img src="../assets/${ps.imgBase}_${entry.level}.png" alt="">
                     <span class="squad-selected-name">${escapeHtml(ps.name)}</span>
@@ -687,12 +687,13 @@
                 const isLocked = !isSelected && isFull;
                 const recBadge = isRec ? `<span class="choice-rec">${escapeHtml(tUi('Best fit'))}</span>` : '';
 
+                const locCat = window.getPlaystyleLocaleCategory ? window.getPlaystyleLocaleCategory(ps.category) : ps.category;
                 const levelButtons = [1, 2, 3].map(lvl => {
                     const isActive = activeLvl === lvl;
-                    const label = LEVEL_LABELS[lvl];
-                    return `<button type="button" class="level-pick-btn lvl-${lvl}${isActive ? ' is-active' : ''}" data-style="${slug}" data-level="${lvl}" aria-pressed="${isActive}" ${isLocked ? 'disabled' : ''} title="${escapeHtml(ps.name)} — ${label}">
+                    const label = tUi(LEVEL_LABELS[lvl]);
+                    return `<button type="button" class="level-pick-btn lvl-${lvl}${isActive ? ' is-active' : ''}" data-style="${slug}" data-level="${lvl}" aria-pressed="${isActive}" ${isLocked ? 'disabled' : ''} title="${escapeHtml(ps.name)} — ${escapeHtml(label)}">
                         <img src="../assets/${ps.imgBase}_${lvl}.png" alt="">
-                        <span>${label}</span>
+                        <span>${escapeHtml(label)}</span>
                     </button>`;
                 }).join('');
 
@@ -704,7 +705,7 @@
                             <span class="badge-tier tier-${ps.tier}">${ps.tier}-TIER</span>
                         </div>
                         <div class="squad-row-meta">
-                            <span>${escapeHtml(ps.category)}</span>
+                            <span>${escapeHtml(locCat)}</span>
                         </div>
                     </div>
                     <div class="level-pick-group" role="group" aria-label="${escapeHtml(ps.name)} level">
@@ -718,7 +719,7 @@
             setFormationMenuOpen(false);
             editingSlot = slotIndex;
             const slotDef = FORMATIONS[state.formation][slotIndex];
-            pickerTitle.textContent = `${slotDef.pos} — ${getRoleLabel(slotDef.pos)}`;
+            pickerTitle.textContent = `${slotDef.pos} — ${tUi(getRoleLabel(slotDef.pos))}`;
             pickerSearch.value = '';
             pickerCategory = 'ALL';
             pickerCategoryTabs.querySelectorAll('.btn-filter').forEach(btn => {

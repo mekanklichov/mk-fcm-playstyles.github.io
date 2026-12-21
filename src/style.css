@@ -4510,6 +4510,7 @@ a.ps-card, a.combo-item, a.tier-pill { text-decoration: none; }
 .squad-input-icon {
     position: absolute;
     left: 1rem;
+    z-index: 2;
     color: var(--accent-green);
     pointer-events: none;
     display: inline-flex;
@@ -4713,7 +4714,9 @@ a.ps-card, a.combo-item, a.tier-pill { text-decoration: none; }
 
 .formation-option.is-active {
     border-color: var(--accent-green);
+    background: rgba(0, 255, 135, 0.12);
     background: color-mix(in srgb, var(--accent-green) 14%, var(--pill-bg));
+    box-shadow: 0 0 0 1px rgba(0, 255, 135, 0.35), 0 8px 20px rgba(0, 255, 135, 0.12);
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-green) 35%, transparent), 0 8px 20px rgba(0, 255, 135, 0.12);
 }
 
@@ -4815,6 +4818,7 @@ a.ps-card, a.combo-item, a.tier-pill { text-decoration: none; }
 
 #toggleNamesBtn.active {
     border-color: var(--accent-cyan);
+    background: rgba(56, 232, 255, 0.16);
     background: color-mix(in srgb, var(--accent-cyan) 16%, transparent);
     color: var(--text-main);
 }
@@ -4931,7 +4935,9 @@ a.ps-card, a.combo-item, a.tier-pill { text-decoration: none; }
     justify-content: center;
     flex-shrink: 0;
     color: var(--accent-green);
+    background: rgba(0, 255, 135, 0.12);
     background: color-mix(in srgb, var(--accent-green) 14%, var(--pill-bg));
+    border: 1px solid rgba(0, 255, 135, 0.42);
     border: 1px solid color-mix(in srgb, var(--accent-green) 42%, transparent);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
@@ -4983,6 +4989,7 @@ a.ps-card, a.combo-item, a.tier-pill { text-decoration: none; }
 }
 
 .squad-formation-badge {
+    border-color: rgba(0, 255, 135, 0.5);
     border-color: color-mix(in srgb, var(--accent-green) 50%, transparent);
     color: var(--accent-green);
 }
@@ -5088,6 +5095,7 @@ a.ps-card, a.combo-item, a.tier-pill { text-decoration: none; }
 .pitch-node:hover {
     transform: translate(-50%, -54%) scale(1.05);
     border-color: var(--role-accent, #00ff87);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 18px 36px rgba(0, 0, 0, 0.58), 0 0 0 2px rgba(0, 255, 135, 0.42);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 18px 36px rgba(0, 0, 0, 0.58), 0 0 0 2px color-mix(in srgb, var(--role-accent, #00ff87) 42%, transparent);
     z-index: 20;
 }
@@ -5139,6 +5147,7 @@ a.ps-card, a.combo-item, a.tier-pill { text-decoration: none; }
     line-height: 1;
     color: var(--role-accent, #00ff87);
     background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(0, 255, 135, 0.4);
     border: 1px solid color-mix(in srgb, var(--role-accent, #00ff87) 40%, transparent);
 }
 
@@ -5346,7 +5355,9 @@ a.ps-card, a.combo-item, a.tier-pill { text-decoration: none; }
     font-size: 0.78rem;
     font-weight: 800;
     color: var(--accent-green);
+    background: rgba(0, 255, 135, 0.14);
     background: color-mix(in srgb, var(--accent-green) 14%, transparent);
+    border: 1px solid rgba(0, 255, 135, 0.42);
     border: 1px solid color-mix(in srgb, var(--accent-green) 42%, transparent);
 }
 
@@ -5452,6 +5463,7 @@ a.ps-card, a.combo-item, a.tier-pill { text-decoration: none; }
 .squad-search-icon {
     position: absolute;
     left: 0.9rem;
+    z-index: 2;
     color: var(--text-muted);
     display: inline-flex;
     pointer-events: none;
@@ -5533,6 +5545,7 @@ a.ps-card, a.combo-item, a.tier-pill { text-decoration: none; }
 
 .squad-style-row.is-selected {
     border-color: var(--accent-green);
+    background: rgba(0, 255, 135, 0.1);
     background: color-mix(in srgb, var(--accent-green) 10%, var(--pill-bg));
 }
 
@@ -5588,8 +5601,10 @@ a.ps-card, a.combo-item, a.tier-pill { text-decoration: none; }
     font-weight: 800;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+    background: rgba(56, 232, 255, 0.18);
     background: color-mix(in srgb, var(--accent-cyan) 18%, transparent);
     color: var(--accent-cyan);
+    border: 1px solid rgba(56, 232, 255, 0.42);
     border: 1px solid color-mix(in srgb, var(--accent-cyan) 42%, transparent);
 }
 
